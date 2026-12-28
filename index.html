@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FBF8F1">
-<meta name="description" content="안토음악학원 겨울 특강 「얼음 성 음악 탐정단」 — 귀로 푸는 청음 미션 모바일 웹앱">
+<meta name="description" content="안토음악학원 50분 청음 특강 「얼음 성 음악 탐정단 v2」 — 단음·간격·리듬·화음·틀린 음·16칸 멜로디, 여섯 가지 미션 모바일 웹앱">
 <meta name="format-detection" content="telephone=no">
 <title>얼음 성 음악 탐정단 · 안토음악학원</title>
 
@@ -22,7 +22,10 @@
     전송 payload 필드 (시트 11열 매핑, 제출시각은 서버가 추가):
       name, level("EASY"|"HARD"), totalScore, maxScore,
       m1Score, m2Score, m3Score, m4Score, m5Done("완료"|"미완료"),
-      melodyNotes (예: "도-미-솔-높은도-솔-미-레-도")
+      melodyNotes (16칸, 예: "도-미-솔-높은도-솔-미-레-도-빈칸-…")
+
+    v2 50분 풀코스: 6개 미션(01 단음 · 02 간격 · 03 리듬(악보 고르기+탭 따라 치기) ·
+    04 화음 · 05 틀린 음 · 06 16칸 멜로디). m4Score는 04 화음 + 05 틀린 음 합산입니다.
   ============================================================================
 -->
 
@@ -595,6 +598,129 @@ body.snow-on .snow-layer{display:block}
   .dm-chip .dm-tx{font-size:11.5px}
   .dm-chip.small .dm-tx{font-size:9.5px}
 }
+
+/* ==========================================================================
+   v2 (50분 풀코스) 추가 스타일 — 6개 미션 탭 · 화음 · 탭 패드 · 16칸 멜로디
+   ========================================================================== */
+.cover-badge{display:flex;justify-content:center;margin:8px 0 0}
+.cover-badge span{
+  display:inline-block;font-family:'Jua','Noto Sans KR',sans-serif;font-size:13.5px;letter-spacing:.04em;
+  color:#7A5A1F;background:var(--gold-soft);border:1.5px solid var(--gold);border-radius:99px;
+  padding:4px 14px 5px;line-height:1.2;
+}
+
+/* ---------- 상단 6개 미션 탭 ---------- */
+.mtabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px}
+.mtab{
+  position:relative;border:1.5px solid var(--line-strong);background:#fff;border-radius:10px;
+  padding:4px 1px 3px;min-height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1px;color:var(--muted);font-family:inherit;line-height:1;transition:background .15s,border-color .15s;
+}
+.mtab:active{transform:scale(.97)}
+.mtab .mtab-no{font-family:'Jua','Noto Sans KR',sans-serif;font-size:11.5px;line-height:1}
+.mtab .mtab-lb{font-size:9.5px;font-weight:800;line-height:1.1;white-space:nowrap;letter-spacing:-.02em}
+.mtab.done{background:var(--pine-soft);border-color:#C3DBCE;color:#2B523E}
+.mtab.cur{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 2px 6px rgba(31,48,68,.22)}
+.level-hard .mtab.cur{background:var(--burgundy);border-color:var(--burgundy)}
+.mtab.cur .mtab-no{color:#fff}
+
+/* ---------- Mission 01: 13음 패드 그룹 ---------- */
+.pad-group{margin-bottom:9px}
+.pad-group:last-child{margin-bottom:0}
+.pad-group-label{display:block;font-size:11.5px;font-weight:800;color:var(--blue-deep);margin:0 2px 5px;letter-spacing:.01em}
+.pad-3{grid-template-columns:repeat(3,1fr)}
+.pad-4{grid-template-columns:repeat(4,1fr)}
+.pad-3 .pad-btn,.pad-4 .pad-btn{font-size:19px}
+.pad-8 .pad-btn{font-size:16.5px;letter-spacing:-.01em}
+.level-hard .pad-group .pad-btn{border-color:#DFC6C6;background:#FDF8F8}
+.level-hard .pad-group .pad-btn:active{background:#F7E5E5}
+
+/* ---------- Mission 02 · 04 선택지 그리드 ---------- */
+.opt-row.cols-2{grid-template-columns:repeat(2,1fr)}
+.opt-row.cols-3{grid-template-columns:repeat(3,1fr)}
+.opt-row.cols-3 .opt-btn{font-size:16px;padding:4px 2px;letter-spacing:-.02em}
+.opt-grid{display:grid;gap:8px}
+.opt-grid.cols-2{grid-template-columns:1fr 1fr}
+.opt-grid.cols-4{grid-template-columns:repeat(4,1fr)}
+.opt-grid .opt-btn{min-height:56px;font-size:18px;padding:4px 4px}
+.opt-grid.cols-4 .opt-btn{font-size:16.5px;padding:4px 2px}
+.opt-col{display:flex;flex-direction:column;gap:8px}
+.opt-col .opt-btn{min-height:56px;font-size:17.5px;padding:4px 8px;letter-spacing:-.01em}
+
+/* ---------- Mission 03 Part B: 리듬 탭 패드 + 타임라인 ---------- */
+.tap-pad-wrap{margin:4px 0 8px}
+.tap-pad{
+  width:100%;min-height:112px;border-radius:22px;border:none;
+  background:linear-gradient(180deg,#4E7E9F,#3A6688);color:#fff;box-shadow:0 6px 0 #2A4E6A;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-family:'Jua','Noto Sans KR',sans-serif;font-size:26px;letter-spacing:.02em;
+  touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  transition:transform .04s ease, box-shadow .04s ease;
+}
+.tap-pad:active{transform:translateY(3px);box-shadow:0 3px 0 #2A4E6A}
+.tap-pad .tap-ic{font-size:32px;line-height:1}
+.tap-meta{text-align:center;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.tap-meta b{color:var(--navy);font-family:'Jua','Noto Sans KR',sans-serif;font-size:15px}
+.tap-tl{background:#fff;border:1.5px solid #DDE7EE;border-radius:14px;padding:9px 8px 7px;margin:8px 0 2px;position:relative}
+.tl-track{position:relative;height:20px;margin:0 10px}
+.tl-rail{position:relative;height:20px;margin:0 10px;border-top:2px solid #B9D4E4;border-bottom:1px dashed #D8CCB6}
+.tl-dot{position:absolute;top:4px;width:12px;height:12px;border-radius:50%;transform:translateX(-50%);box-sizing:border-box}
+.tl-dot.exp{background:var(--navy);border:2px solid var(--navy)}
+.tl-dot.exp.miss{background:#fff}
+.tl-dot.exp.fast,.tl-dot.exp.slow{background:var(--burgundy);border-color:var(--burgundy)}
+.tl-dot.mine{background:var(--gold);border:2px solid var(--gold);box-shadow:0 0 0 2px #fff, 0 0 0 4px rgba(192,146,66,.35)}
+.tl-dot.mine.ok{box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--pine)}
+.tl-dot.mine.fast,.tl-dot.mine.slow,.tl-dot.mine.extra{box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--bad)}
+.tl-tick{position:absolute;top:1px;transform:translateX(-50%);font-size:10px;font-weight:800;color:var(--muted);line-height:1}
+.tl-legend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--muted);margin:6px 0 8px}
+.tl-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.tl-legend .lg-exp i{background:var(--navy)}
+.tl-legend .lg-mine i{background:var(--gold)}
+.m3b-subacts{display:flex;justify-content:center;margin:2px 0 4px}
+.m3b-subacts .btn{min-height:44px;font-size:13.5px;border-radius:12px;padding:0 18px;font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400}
+
+/* ---------- Mission 04: 화음 듣기 버튼 ---------- */
+.listen-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.listen-grid .btn-listen{min-height:54px;font-size:14.5px;padding:5px 6px}
+
+/* ---------- Mission 06: 16칸 보드 (4마디 × 4칸) ---------- */
+.m6-toggles{display:flex;flex-direction:column;gap:7px;margin-bottom:9px}
+.seg-row{display:flex;align-items:center;gap:8px}
+.seg-lb{font-size:12px;font-weight:800;color:var(--navy);width:46px;flex:0 0 auto}
+.seg-row .timbre{flex:1}
+.seg-row .timbre-btn{flex:1;min-height:42px;padding:0 6px;font-size:15.5px}
+.m6-status{display:flex;justify-content:flex-end;margin-bottom:8px}
+.board-16{margin-bottom:9px}
+.bar-row{display:grid;grid-template-columns:34px 1fr;gap:5px;align-items:stretch;margin-bottom:7px}
+.bar-row:last-child{margin-bottom:0}
+.bar-no{
+  display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;
+  font-size:10px;font-weight:800;color:var(--blue-deep);background:var(--blue-pale);
+  border:1px solid #CFE0EC;border-radius:10px;padding:0 1px;white-space:nowrap;
+}
+.bar-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bar-slots .slot{min-height:62px;padding:13px 1px 5px}
+.bar-slots .slot .slot-no{font-size:9.5px;top:3px;left:5px}
+.bar-slots .slot .slot-note{font-size:17px}
+.bar-slots .slot .slot-note.small{font-size:12.5px;letter-spacing:-.03em}
+.bar-slots .slot .pbar{width:16px;bottom:4px}
+.palette-7{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:6px}
+.palette-4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:11px}
+.palette-7 .pal-btn{font-size:17px;min-height:48px;padding:2px 0}
+.palette-4 .pal-btn{font-size:14.5px;min-height:48px;padding:2px 1px;letter-spacing:-.02em}
+
+/* ---------- 완료 화면: 16칸 멜로디 칩 ---------- */
+.done-melody-strip{grid-template-columns:repeat(8,1fr)}
+.dm-chip.small .dm-tx{font-size:9.8px;letter-spacing:-.03em}
+
+@media (max-width:359px){
+  .mtab .mtab-lb{font-size:9px}
+  .pad-8 .pad-btn{font-size:15px}
+  .bar-slots .slot .slot-note.small{font-size:11.5px}
+  .palette-4 .pal-btn{font-size:13.5px}
+  .tl-legend{font-size:10px;gap:8px}
+}
+
 </style>
 </head>
 <body class="snow-on">
@@ -608,6 +734,7 @@ body.snow-on .snow-layer{display:block}
       <div class="cover-top">ICE CASTLE MUSIC DETECTIVE</div>
       <h1 class="cover-title">얼음 성 음악 탐정단</h1>
       <div class="cover-sub">ANTO MUSIC ACADEMY</div>
+      <div class="cover-badge"><span>50분 청음 특강 코스</span></div>
 
       <div class="cover-illu">
         <svg viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="눈 덮인 얼음 성과 돋보기, 음표가 있는 겨울 밤 일러스트">
@@ -759,7 +886,7 @@ body.snow-on .snow-layer{display:block}
         </svg>
       </div>
 
-      <p class="cover-lead">귀로 듣고, 눈으로 찾아내는 청음 미스터리!<br>얼음 성에 숨은 다섯 가지 소리 단서를 풀어 보세요.</p>
+      <p class="cover-lead">귀로 듣고, 눈으로 찾아내는 청음 미스터리!<br>얼음 성에 숨은 여섯 가지 소리 단서를 풀어 보세요.</p>
 
       <div class="test-box">
         <button type="button" class="btn-test" id="btnTestSound" data-act="test-sound">
@@ -782,14 +909,14 @@ body.snow-on .snow-layer{display:block}
         <div class="level-pick" role="radiogroup" aria-label="난이도 선택">
           <button type="button" class="level-card selected" data-act="pick-level" data-level="EASY" role="radio" aria-checked="true">
             <span class="lv-tag">EASY</span>
-            <span class="lv-desc">도~솔 5음 단음 맞히기<br>방향 맞히기 · 쉬운 리듬</span>
-            <span class="lv-max">만점 58점</span>
+            <span class="lv-desc">도~높은 도 8음 단음 · 방향<br>쉬운 리듬 · 화음 느낌 · 4~5음 탐정</span>
+            <span class="lv-max">만점 142점</span>
             <span class="lv-check" aria-hidden="true">✓</span>
           </button>
           <button type="button" class="level-card hard" data-act="pick-level" data-level="HARD" role="radio" aria-checked="false">
             <span class="lv-tag">HARD</span>
-            <span class="lv-desc">도~높은 도 8음 단음<br>2·3·4·5·8도 간격 · 8분음표 리듬</span>
-            <span class="lv-max">만점 68점</span>
+            <span class="lv-desc">낮은 솔~높은 미 13음 단음<br>2~8도 간격 · 8분음표 리듬 · 6음 탐정</span>
+            <span class="lv-max">만점 154점</span>
             <span class="lv-check" aria-hidden="true">✓</span>
           </button>
         </div>
@@ -810,9 +937,9 @@ body.snow-on .snow-layer{display:block}
   <section class="app-screen" id="screenApp" hidden>
     <header class="topbar" id="topbar">
       <div class="tb-row1">
-        <div class="tb-no"><span id="tbNo">01</span><span class="tb-of">/ 05</span></div>
+        <div class="tb-no"><span id="tbNo">01</span><span class="tb-of">/ 06</span></div>
         <div class="tb-mtitle" id="tbTitle">귀 열기 · 단음 맞히기</div>
-        <div class="tb-score" id="tbScore">0 / 58점</div>
+        <div class="tb-score" id="tbScore">0 / 142점</div>
       </div>
       <div class="tb-row2">
         <span class="tb-who"><span class="tb-who-name" id="tbWho">학생</span><span class="tb-lv" id="tbLv">EASY</span></span>
@@ -820,7 +947,7 @@ body.snow-on .snow-layer{display:block}
           <div class="progress-fill" id="progressFill"></div>
         </div>
       </div>
-      <ol class="stepper" id="stepper" aria-label="5개 미션 진행 단계"></ol>
+      <div class="mtabs" id="mtabs" role="tablist" aria-label="6개 미션 탭"></div>
     </header>
     <main class="main" id="main"></main>
   </section>
@@ -850,7 +977,15 @@ body.snow-on .snow-layer{display:block}
      전송 payload 필드 (시트 11열 매핑 — submittedAt은 서버가 맨 앞에 추가):
        name, level("EASY"|"HARD"), totalScore, maxScore,
        m1Score, m2Score, m3Score, m4Score, m5Done("완료"|"미완료"),
-       melodyNotes (예: "도-미-솔-높은도-솔-미-레-도")
+       melodyNotes (16칸, 예: "도-미-솔-높은도-솔-미-레-도-빈칸-…")
+
+     점수 합산 규칙 (v2 50분 풀코스):
+       m1Score = 01 단음 맞히기
+       m2Score = 02 방향·간격
+       m3Score = 03 리듬 청음(악보 고르기) + 리듬 탭 따라 치기
+       m4Score = 04 화음 탐정 + 05 틀린 음 탐정
+       m5Done  = 06 16칸 멜로디 완료 여부 (10점)
+       totalScore = 전 미션 합계, maxScore = 전 미션 만점
      ========================================================================== */
   var CONFIG = {
     endpoint: "https://script.google.com/macros/s/AKfycbzQ9yjAoCXUgp7F_dHkbYPagymUEoMoSS3JVWRiir0XILVN3jF7ib6YTNi2PwHxuI2tBQ/exec",
@@ -866,7 +1001,7 @@ body.snow-on .snow-layer{display:block}
 
   /* ==========================================================================
      음이름 · 평균율 주파수 (C4 = 0, 한 칸 = 1)
-     C4=261.63 D4=293.66 E4=329.63 F4=349.23 G4=392.00 A4=440.00 B4=493.88 C5=523.25 D5=587.33 E5=659.25
+     C3=130.81 … G3=196.00 … C4=261.63 D4=293.66 E4=329.63 F4=349.23 G4=392.00 A4=440.00 B4=493.88 C5=523.25 D5=587.33 E5=659.25 …
      ========================================================================== */
   var KO = ['도', '레', '미', '파', '솔', '라', '시'];
   var FREQ = [
@@ -878,6 +1013,7 @@ body.snow-on .snow-layer{display:block}
     var f = FREQ[step + 7];
     return (typeof f === 'number') ? f : 440;
   }
+  function midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
   function koName(step) {
     if (step === 7) return '높은 도';
     if (step === -7) return '낮은 도';
@@ -889,14 +1025,15 @@ body.snow-on .snow-layer{display:block}
   function koPlain(step) { return koName(step).replace(/\s+/g, ''); }
 
   /* ==========================================================================
-     미션 이름
+     미션 이름 (6개 미션 탭)
      ========================================================================== */
   var MISSIONS = [
     { no: '01', name: '귀 열기 · 단음 맞히기', full: '귀 열기 · 단음 맞히기', short: '단음' },
-    { no: '02', name: '올라갈까? 내려갈까?', full: '올라갈까? 내려갈까? (방향·간격)', short: '방향' },
-    { no: '03', name: '리듬 듣고 악보 고르기', full: '리듬 듣고 악보 고르기', short: '리듬' },
-    { no: '04', name: '틀린 음 탐정!', full: '틀린 음 탐정!', short: '범인' },
-    { no: '05', name: '나만의 멜로디 만들기', full: '나만의 오르골·피아노 멜로디 만들기', short: '멜로디' }
+    { no: '02', name: '올라갈까? 내려갈까?', full: '올라갈까? 내려갈까? (방향·간격)', short: '간격' },
+    { no: '03', name: '리듬 듣고 따라 치기', full: '리듬 듣고 악보 고르기 & 따라 치기', short: '리듬' },
+    { no: '04', name: '화음 탐정!', full: '화음 탐정!', short: '화음' },
+    { no: '05', name: '틀린 음 탐정!', full: '틀린 음 탐정!', short: '탐정' },
+    { no: '06', name: '나만의 멜로디 만들기', full: '나만의 멜로디 만들기', short: '멜로디' }
   ];
 
   /* ==========================================================================
@@ -912,19 +1049,21 @@ body.snow-on .snow-layer{display:block}
   };
 
   /* ==========================================================================
-     ★ 문제 데이터 (EASY / HARD) — 모든 리듬 카드는 정확히 4박, 틀린 음은 악보와 반드시 다름
+     ★ 문제 데이터 (EASY / HARD)
      --------------------------------------------------------------------------
-     · m1.questions : 미스터리 음의 step (0=도, 1=레, 2=미, 3=파, 4=솔, 5=라, 6=시, 7=높은 도)
-     · m2.questions : 두 음의 step 쌍. EASY는 방향(up/down/same), HARD는 숫자 간격(2/3/4/5/8도)
-     · m3.questions : cards(보기 3개, 각 카드는 리듬 배열) + correct(정답 카드 번호)
-     · m4.questions : notes(악보 음 step 배열) + culprit(범인 음 번호) + wrong(실제로 울린 다른 음 step)
+     · m1 : 미스터리 음의 step (0=도 … 7=높은 도, -3=낮은 솔 … 9=높은 미)
+     · m2 : 두 음의 step 쌍. EASY는 방향(up/down/same), HARD는 숫자 간격(2~8도)
+     · m3 : partA(보기 3장, 각 카드는 정확히 4박, 문항 내 중복 0) + partB(4박 탭 리듬 카드)
+     · m4 : 화음 탐정 (notes/a/b 는 MIDI 번호)
+     · m5 : 틀린 음 탐정 (notes = 악보 음 step, culprit = 범인 음 번호, wrong = 실제 연주 음 step)
+     · m6 : 16칸 멜로디 보드 (만점 10, 음 1개 이상 입력 시 완료)
      ========================================================================== */
   var DATA = {
     EASY: {
       m1: {
         points: 3,
-        options: [0, 1, 2, 3, 4],
-        questions: [2, 4, 0, 3]
+        options: [0, 1, 2, 3, 4, 5, 6, 7],
+        questions: [2, 4, 0, 6, 7, 3, 5, 1]
       },
       m2: {
         points: 3,
@@ -934,70 +1073,186 @@ body.snow-on .snow-layer{display:block}
           { v: 'down', label: '내려가는 소리 ↓' },
           { v: 'same', label: '같은 음 →' }
         ],
-        questions: [[2, 5], [4, 1], [3, 3], [1, 6]]
+        questions: [[0, 4], [5, 1], [3, 3], [-3, 2], [6, -1], [7, 4], [1, 6], [-2, -2]]
       },
       m3: {
-        points: 3,
-        questions: [
-          { cards: [['whole'], ['half', 'half'], ['quarter', 'quarter', 'quarter', 'quarter']], correct: 1 },
-          { cards: [['quarter', 'half', 'quarter'], ['quarter', 'quarter', 'half'], ['half', 'quarter', 'quarter']], correct: 2 },
-          { cards: [['quarterRest', 'quarter', 'quarter', 'quarter'], ['quarter', 'quarter', 'quarter', 'quarterRest'], ['quarter', 'quarter', 'quarterRest', 'quarter']], correct: 1 },
-          { cards: [['half', 'quarterRest', 'quarter'], ['quarterRest', 'half', 'quarter'], ['quarterRest', 'quarter', 'half']], correct: 2 }
-        ]
+        partA: {
+          points: 3,
+          questions: [
+            { cards: [['whole'], ['half', 'half'], ['quarter', 'quarter', 'quarter', 'quarter']], correct: 1 },
+            { cards: [['quarter', 'half', 'quarter'], ['quarter', 'quarter', 'half'], ['half', 'quarter', 'quarter']], correct: 2 },
+            { cards: [['quarterRest', 'quarter', 'quarter', 'quarter'], ['quarter', 'quarter', 'quarter', 'quarterRest'], ['quarter', 'quarter', 'quarterRest', 'quarter']], correct: 1 },
+            { cards: [['half', 'quarterRest', 'quarter'], ['quarterRest', 'half', 'quarter'], ['quarterRest', 'quarter', 'half']], correct: 2 },
+            { cards: [['half', 'half'], ['quarter', 'quarter', 'half'], ['half', 'quarter', 'quarter']], correct: 0 },
+            { cards: [['whole'], ['quarterRest', 'half', 'quarter'], ['half', 'quarter', 'quarterRest']], correct: 2 }
+          ]
+        },
+        partB: {
+          points: 6,
+          beatSec: 0.68,
+          tolerance: 0.28,
+          questions: [
+            { card: ['quarter', 'quarter', 'half'] },
+            { card: ['quarter', 'quarterRest', 'quarter', 'quarter'] },
+            { card: ['half', 'half'] }
+          ]
+        }
       },
       m4: {
+        points: 4,
+        questions: [
+          {
+            type: 'count', notes: [60, 64, 67],
+            options: [{ v: '1', label: '1개' }, { v: '2', label: '2개' }, { v: '3', label: '3개' }],
+            answer: '3', answerLabel: '3개',
+            fb: '동시에 울린 음은 <b>3개</b>(도·미·솔)였어요. 세 음이 함께 울렸어요.'
+          },
+          {
+            type: 'count', notes: [64],
+            options: [{ v: '1', label: '1개' }, { v: '2', label: '2개' }, { v: '3', label: '3개' }],
+            answer: '1', answerLabel: '1개',
+            fb: '동시에 울린 음은 <b>1개</b>(미)였어요.'
+          },
+          {
+            type: 'count', notes: [65, 69],
+            options: [{ v: '1', label: '1개' }, { v: '2', label: '2개' }, { v: '3', label: '3개' }],
+            answer: '2', answerLabel: '2개',
+            fb: '동시에 울린 음은 <b>2개</b>(파·라)였어요.'
+          },
+          {
+            type: 'feel', notes: [60, 64, 67],
+            options: [{ v: 'calm', label: '맑고 편안해요 ✨' }, { v: 'tense', label: '찌릿·긴장돼요 ⚡' }],
+            answer: 'calm', answerLabel: '맑고 편안해요 ✨',
+            fb: '도·미·솔이 함께 울리면 소리들이 서로 잘 어울려 <b>맑고 편안하게</b> 들려요.'
+          },
+          {
+            type: 'feel', notes: [59, 60],
+            options: [{ v: 'calm', label: '맑고 편안해요 ✨' }, { v: 'tense', label: '찌릿·긴장돼요 ⚡' }],
+            answer: 'tense', answerLabel: '찌릿·긴장돼요 ⚡',
+            fb: '낮은 시와 도가 가까이 붙어 함께 울리면 <b>찌릿하고 긴장된</b> 소리가 나요.'
+          },
+          {
+            type: 'feel', notes: [65, 69, 72],
+            options: [{ v: 'calm', label: '맑고 편안해요 ✨' }, { v: 'tense', label: '찌릿·긴장돼요 ⚡' }],
+            answer: 'calm', answerLabel: '맑고 편안해요 ✨',
+            fb: '파·라·높은 도가 함께 울리면 소리들이 서로 잘 어울려 <b>맑고 편안하게</b> 들려요.'
+          }
+        ]
+      },
+      m5: {
         points: 4,
         questions: [
           { notes: [4, 5, 6, 5], culprit: 2, wrong: 4 },
           { notes: [2, 4, 5, 4], culprit: 1, wrong: 6 },
-          { notes: [7, 6, 5, 4], culprit: 0, wrong: 5 }
+          { notes: [7, 6, 5, 4], culprit: 0, wrong: 5 },
+          { notes: [0, 2, 3, 4, 2], culprit: 3, wrong: 5 },
+          { notes: [4, 6, 7, 6, 4], culprit: 1, wrong: 5 },
+          { notes: [1, 2, 4, 5], culprit: 3, wrong: 7 }
         ]
       },
-      max: { m1: 12, m2: 12, m3: 12, m4: 12, m5: 10 }
+      max: { m1: 24, m2: 24, m3: 36, m4: 24, m5: 24, m6: 10 }
     },
     HARD: {
       m1: {
         points: 3,
-        options: [0, 1, 2, 3, 4, 5, 6, 7],
-        questions: [6, 2, 7, 4, 1]
+        options: [-3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+        questions: [-2, 2, 7, -3, 4, 9, 1, 6, 8, -1]
       },
       m2: {
         points: 3,
         mode: 'interval',
-        choices: [2, 3, 4, 5, 8],
-        questions: [[2, 3], [2, 4], [0, 3], [1, 5], [0, 7]]
+        choices: [2, 3, 4, 5, 6, 7, 8],
+        questions: [[2, 3], [2, 4], [0, 3], [1, 5], [0, 5], [0, 6], [0, 7], [-3, 2], [6, 0], [9, 5]]
       },
       m3: {
-        points: 3,
-        questions: [
-          { cards: [['dottedHalf', 'quarter'], ['quarter', 'dottedHalf'], ['dottedHalf', 'eighthPair']], correct: 2 },
-          { cards: [['eighthPair', 'eighthPair', 'half'], ['half', 'eighthPair', 'eighthPair'], ['eighthPair', 'eighthPair', 'quarter', 'quarter']], correct: 0 },
-          { cards: [['quarter', 'eighthPair', 'quarter', 'eighthPair'], ['eighthPair', 'quarter', 'eighthPair', 'quarter'], ['quarter', 'quarter', 'quarter', 'eighthPair']], correct: 1 },
-          { cards: [['half', 'quarterRest', 'eighthPair'], ['half', 'eighthPair', 'quarterRest'], ['eighthPair', 'quarterRest', 'half']], correct: 2 }
-        ]
+        partA: {
+          points: 3,
+          questions: [
+            { cards: [['dottedHalf', 'quarter'], ['quarter', 'dottedHalf'], ['dottedHalf', 'eighthPair']], correct: 2 },
+            { cards: [['eighthPair', 'eighthPair', 'half'], ['half', 'eighthPair', 'eighthPair'], ['eighthPair', 'eighthPair', 'quarter', 'quarter']], correct: 0 },
+            { cards: [['quarter', 'eighthPair', 'quarter', 'eighthPair'], ['eighthPair', 'quarter', 'eighthPair', 'quarter'], ['quarter', 'quarter', 'quarter', 'eighthPair']], correct: 1 },
+            { cards: [['half', 'quarterRest', 'eighthPair'], ['half', 'eighthPair', 'quarterRest'], ['eighthPair', 'quarterRest', 'half']], correct: 2 },
+            { cards: [['dottedHalf', 'quarterRest'], ['quarterRest', 'dottedHalf'], ['half', 'quarter', 'quarterRest']], correct: 0 },
+            { cards: [['eighthPair', 'quarter', 'quarter', 'quarter'], ['eighthPair', 'eighthPair', 'eighthPair', 'quarterRest'], ['quarter', 'quarter', 'eighthPair', 'quarter']], correct: 1 }
+          ]
+        },
+        partB: {
+          points: 6,
+          beatSec: 0.58,
+          tolerance: 0.22,
+          questions: [
+            { card: ['eighthPair', 'quarter', 'quarter', 'quarter'] },
+            { card: ['quarter', 'eighthPair', 'quarter', 'quarter'] },
+            { card: ['quarter', 'quarter', 'eighthPair', 'quarterRest'] }
+          ]
+        }
       },
       m4: {
         points: 4,
         questions: [
-          { notes: [4, 6, 5, 4, 2], culprit: 2, wrong: 7 },
-          { notes: [2, 4, 5, 6, 5, 4], culprit: 4, wrong: 3 },
-          { notes: [7, 6, 5, 4, 5, 6], culprit: 0, wrong: 5 },
-          { notes: [2, 4, 5, 7, 8, 7], culprit: 4, wrong: 6 }
+          {
+            type: 'count', notes: [64, 71],
+            options: [{ v: '2', label: '2개' }, { v: '3', label: '3개' }],
+            answer: '2', answerLabel: '2개',
+            fb: '동시에 울린 음은 <b>2개</b>(미·시)였어요.'
+          },
+          {
+            type: 'count', notes: [65, 69, 72],
+            options: [{ v: '2', label: '2개' }, { v: '3', label: '3개' }],
+            answer: '3', answerLabel: '3개',
+            fb: '동시에 울린 음은 <b>3개</b>(파·라·높은 도)였어요.'
+          },
+          {
+            type: 'high', notes: [64, 72],
+            options: [{ v: '64', label: '미' }, { v: '67', label: '솔' }, { v: '72', label: '높은 도' }, { v: '76', label: '높은 미' }],
+            answer: '72', answerLabel: '높은 도',
+            fb: '두 음 중 높은 음은 <b>높은 도</b>예요. 낮은 음은 미였어요.'
+          },
+          {
+            type: 'high', notes: [67, 74],
+            options: [{ v: '65', label: '파' }, { v: '67', label: '솔' }, { v: '74', label: '높은 레' }, { v: '77', label: '높은 파' }],
+            answer: '74', answerLabel: '높은 레',
+            fb: '두 음 중 높은 음은 <b>높은 레</b>예요. 낮은 음은 솔이었어요.'
+          },
+          {
+            type: 'compare', a: [60, 64, 67], b: [60, 65, 69],
+            options: [{ v: 'same', label: '같은 화음이에요' }, { v: 'diff', label: '다른 화음이에요' }],
+            answer: 'diff', answerLabel: '다른 화음이에요',
+            fb: 'A는 도·미·솔, B는 도·파·라로 <b>서로 다른 화음</b>이에요.'
+          },
+          {
+            type: 'higher', a: [60, 64, 67], b: [69, 72, 76],
+            options: [{ v: 'a', label: 'A가 더 높아요' }, { v: 'b', label: 'B가 더 높아요' }],
+            answer: 'b', answerLabel: 'B가 더 높아요',
+            fb: 'A는 도·미·솔, B는 라·높은 도·높은 미로 <b>B 화음이 더 높아요</b>.'
+          }
         ]
       },
-      max: { m1: 15, m2: 15, m3: 12, m4: 16, m5: 10 }
+      m5: {
+        points: 4,
+        questions: [
+          { notes: [4, 6, 5, 4, 2, -2], culprit: 4, wrong: 0 },
+          { notes: [-1, 0, 2, 4, 5, 4], culprit: 1, wrong: -2 },
+          { notes: [2, 4, 5, 6, 5, 4], culprit: 4, wrong: 7 },
+          { notes: [7, 6, 5, 4, 5, 6], culprit: 4, wrong: 6 },
+          { notes: [0, 2, 4, 5, 7, 9], culprit: 4, wrong: 9 },
+          { notes: [9, 8, 7, 6, 5, 4], culprit: 2, wrong: 5 }
+        ]
+      },
+      max: { m1: 30, m2: 30, m3: 36, m4: 24, m5: 24, m6: 10 }
     }
   };
 
-  /* 랜덤 멜로디 추천 프리셋 (0~7 = 도~높은 도, 'R' = 쉼) */
+  /* 랜덤 멜로디 추천 프리셋 (16칸 = 4마디, 0~9 = 도~높은 미, 'R' = 쉼) */
   var MELODY_PRESETS = [
-    [0, 2, 4, 7, 4, 2, 1, 0],
-    [4, 2, 0, 1, 2, 4, 5, 4],
-    [0, 1, 2, 4, 2, 1, 0, 'R'],
-    [2, 4, 5, 7, 5, 4, 2, 1],
-    [0, 0, 4, 4, 5, 5, 4, 'R'],
-    [4, 5, 7, 5, 4, 2, 4, 4]
+    [0, 2, 4, 7, 4, 2, 1, 0, 2, 4, 5, 7, 5, 4, 2, 'R'],
+    [4, 4, 5, 5, 6, 6, 5, 'R', 4, 4, 3, 3, 2, 2, 1, 'R'],
+    [0, 2, 4, 2, 0, 2, 4, 2, 4, 5, 7, 'R', 4, 5, 7, 'R'],
+    [2, 4, 5, 7, 8, 7, 5, 4, 2, 4, 5, 4, 2, 'R', 0, 'R'],
+    [7, 6, 5, 4, 5, 6, 7, 'R', 7, 8, 9, 8, 7, 5, 4, 'R'],
+    [0, 0, 4, 4, 5, 5, 4, 'R', 3, 3, 2, 2, 1, 1, 0, 'R']
   ];
+  var MELODY_TEMPO = { slow: 0.72, normal: 0.52, fast: 0.36 };
 
   /* 높은음자리표 벡터 (snowflake-music-post에서 추출한 벡터 path 재사용) */
   var CLEF_TREBLE = {
@@ -1018,6 +1273,11 @@ body.snow-on .snow-layer{display:block}
   function fmt(n) { return Math.round(n * 100) / 100; }
   function fmt1(n) { return Math.round(n * 10) / 10; }
 
+  function perfNow() {
+    if (typeof performance !== 'undefined' && performance && typeof performance.now === 'function') return performance.now();
+    return Date.now();
+  }
+
   var toastTimer = 0;
   function toast(msg) {
     var el = byId('toast');
@@ -1035,7 +1295,7 @@ body.snow-on .snow-layer{display:block}
   var masterGain = null;
   var currentPlayback = null;
 
-  var rafFn = window.requestAnimationFrame ? window.requestAnimationFrame.bind(window) : function (fn) { return setTimeout(function () { fn(Date.now()); }, 16); };
+  var rafFn = window.requestAnimationFrame ? window.requestAnimationFrame.bind(window) : function (fn) { return setTimeout(function () { fn(perfNow()); }, 16); };
   var cafFn = window.cancelAnimationFrame ? window.cancelAnimationFrame.bind(window) : function (id) { clearTimeout(id); };
 
   function getCtx() {
@@ -1094,7 +1354,7 @@ body.snow-on .snow-layer{display:block}
     var pb = {
       ctx: ctx, bus: bus, sources: [], raf: 0, btn: btn || null, lead: lead,
       audioT0: ctx.currentTime + lead,
-      perfT0: performance.now() + lead * 1000,
+      perfT0: perfNow() + lead * 1000,
       done: false
     };
     currentPlayback = pb;
@@ -1106,7 +1366,7 @@ body.snow-on .snow-layer{display:block}
     if (!pb) return;
     function loop() {
       if (currentPlayback !== pb) return;
-      var el = (performance.now() - pb.perfT0) / 1000;
+      var el = (perfNow() - pb.perfT0) / 1000;
       if (frame) { try { frame(el); } catch (e) {} }
       if (el >= totalSec) {
         if (onEnd) { try { onEnd(); } catch (e) {} }
@@ -1148,9 +1408,8 @@ body.snow-on .snow-layer{display:block}
   }
 
   /* 피아노: 부드러운 기본음(triangle) + 2·3배음(sine) + 따뜻한 로우패스 필터 + 자연스러운 ADSR */
-  function pianoTone(pb, step, when, dur, vel) {
+  function pianoToneFreq(pb, f, when, dur, vel) {
     var ctx = pb.ctx;
-    var f = freqOf(step);
     var v = (typeof vel === 'number') ? vel : 1;
     var env = ctx.createGain();
     var filt = ctx.createBiquadFilter();
@@ -1183,9 +1442,8 @@ body.snow-on .snow-layer{display:block}
   }
 
   /* 오르골: 맑고 영롱한 벨 톤 (높은 배음 살짝 + 긴 감쇠) */
-  function musicBoxTone(pb, step, when, dur, vel) {
+  function musicBoxToneFreq(pb, f, when, dur, vel) {
     var ctx = pb.ctx;
-    var f = freqOf(step);
     var v = (typeof vel === 'number') ? vel : 1;
     var env = ctx.createGain();
     env.connect(pb.bus);
@@ -1210,6 +1468,9 @@ body.snow-on .snow-layer{display:block}
       pb.sources.push(o);
     }
   }
+
+  function pianoTone(pb, step, when, dur, vel) { pianoToneFreq(pb, freqOf(step), when, dur, vel); }
+  function musicBoxTone(pb, step, when, dur, vel) { musicBoxToneFreq(pb, freqOf(step), when, dur, vel); }
 
   /* 리듬 클릭: 피아노/우드블록 톤 (첫 박 강세 + 예비 카운트는 조금 낮은 톤) */
   function clickTone(pb, tRel, accent, kind) {
@@ -1247,10 +1508,48 @@ body.snow-on .snow-layer{display:block}
     pb.sources.push(o2);
   }
 
-  function playTone(pb, timbre, step, tRel, dur, vel) {
+  /* 북(톰) 소리: 탭 패드를 칠 때 바로 들려주는 짧은 타격음 */
+  function drumTone(pb, tRel, vel) {
+    var ctx = pb.ctx;
     var when = pb.audioT0 + tRel;
-    if (timbre === 'musicbox') musicBoxTone(pb, step, when, dur, vel);
-    else pianoTone(pb, step, when, dur, vel);
+    var v = (typeof vel === 'number') ? vel : 1;
+    var env = ctx.createGain();
+    env.connect(pb.bus);
+    env.gain.setValueAtTime(0.0001, when);
+    env.gain.linearRampToValueAtTime(0.5 * v, when + 0.004);
+    env.gain.exponentialRampToValueAtTime(0.0001, when + 0.17);
+
+    var o = ctx.createOscillator();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(195, when);
+    o.frequency.exponentialRampToValueAtTime(84, when + 0.09);
+    o.connect(env);
+    o.start(when);
+    o.stop(when + 0.22);
+
+    var o2 = ctx.createOscillator();
+    o2.type = 'triangle';
+    o2.frequency.setValueAtTime(620, when);
+    var g2 = ctx.createGain();
+    g2.gain.setValueAtTime(0.16 * v, when);
+    g2.gain.exponentialRampToValueAtTime(0.0001, when + 0.05);
+    o2.connect(g2);
+    g2.connect(pb.bus);
+    o2.start(when);
+    o2.stop(when + 0.08);
+
+    pb.sources.push(o);
+    pb.sources.push(o2);
+  }
+
+  function playFreq(pb, timbre, f, tRel, dur, vel) {
+    var when = pb.audioT0 + tRel;
+    if (timbre === 'musicbox') musicBoxToneFreq(pb, f, when, dur, vel);
+    else pianoToneFreq(pb, f, when, dur, vel);
+  }
+
+  function playTone(pb, timbre, step, tRel, dur, vel) {
+    playFreq(pb, timbre, freqOf(step), tRel, dur, vel);
   }
 
   /* ==========================================================================
@@ -1258,7 +1557,6 @@ body.snow-on .snow-layer{display:block}
      ========================================================================== */
   var state = null;
   var coverLevel = 'EASY';
-  var LEVEL_MAX = { EASY: 58, HARD: 68 };
 
   function freshState(name, grade, level) {
     var d = DATA[level];
@@ -1269,9 +1567,18 @@ body.snow-on .snow-layer{display:block}
       mission: 1,
       m1: { q: 0, answers: d.m1.questions.map(function () { return null; }) },
       m2: { q: 0, answers: d.m2.questions.map(function () { return null; }) },
-      m3: { q: 0, answers: d.m3.questions.map(function () { return null; }), countIn: true },
+      m3: {
+        phase: 'A', aq: 0, bq: 0,
+        aAnswers: d.m3.partA.questions.map(function () { return null; }),
+        bAnswers: d.m3.partB.questions.map(function () { return null; }),
+        bTaps: [], bTapStart: 0, bTimer: 0, countIn: true
+      },
       m4: { q: 0, answers: d.m4.questions.map(function () { return null; }) },
-      m5: { slots: [null, null, null, null, null, null, null, null], active: 0, timbre: 'piano', confirmSubmit: false },
+      m5: { q: 0, answers: d.m5.questions.map(function () { return null; }) },
+      m6: {
+        slots: [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null],
+        active: 0, timbre: 'piano', tempo: 'normal', confirmSubmit: false
+      },
       submitStatus: 'idle',
       lastPayload: null
     };
@@ -1284,10 +1591,10 @@ body.snow-on .snow-layer{display:block}
     return Math.abs(pair[1] - pair[0]) + 1;
   }
 
-  function m5HasNote() {
-    if (!state || !state.m5) return false;
-    for (var i = 0; i < state.m5.slots.length; i++) {
-      if (typeof state.m5.slots[i] === 'number') return true;
+  function m6HasNote() {
+    if (!state || !state.m6) return false;
+    for (var i = 0; i < state.m6.slots.length; i++) {
+      if (typeof state.m6.slots[i] === 'number') return true;
     }
     return false;
   }
@@ -1300,17 +1607,38 @@ body.snow-on .snow-layer{display:block}
       for (i = 0; i < arr.length; i++) if (arr[i] === d.m1.questions[i]) n++;
     } else if (key === 'm2') {
       for (i = 0; i < arr.length; i++) if (arr[i] === m2CorrectOf(d.m2, d.m2.questions[i])) n++;
-    } else if (key === 'm3') {
-      for (i = 0; i < arr.length; i++) if (arr[i] === d.m3.questions[i].correct) n++;
     } else if (key === 'm4') {
-      for (i = 0; i < arr.length; i++) if (arr[i] === d.m4.questions[i].culprit) n++;
+      for (i = 0; i < arr.length; i++) if (arr[i] === d.m4.questions[i].answer) n++;
+    } else if (key === 'm5') {
+      for (i = 0; i < arr.length; i++) if (arr[i] === d.m5.questions[i].culprit) n++;
     }
     return n;
   }
 
+  function m3aCorrect() {
+    var d = DATA[state.level].m3.partA;
+    var n = 0;
+    for (var i = 0; i < d.questions.length; i++) if (state.m3.aAnswers[i] === d.questions[i].correct) n++;
+    return n;
+  }
+
+  function m3bScore() {
+    var s = 0;
+    for (var i = 0; i < state.m3.bAnswers.length; i++) {
+      if (state.m3.bAnswers[i]) s += state.m3.bAnswers[i].score;
+    }
+    return s;
+  }
+
   function allAnswered(key) {
-    var arr = state[key].answers;
-    for (var i = 0; i < arr.length; i++) if (arr[i] === null) return false;
+    var arr, i;
+    if (key === 'm3') {
+      for (i = 0; i < state.m3.aAnswers.length; i++) if (state.m3.aAnswers[i] === null) return false;
+      for (i = 0; i < state.m3.bAnswers.length; i++) if (state.m3.bAnswers[i] === null) return false;
+      return true;
+    }
+    arr = state[key].answers;
+    for (i = 0; i < arr.length; i++) if (arr[i] === null) return false;
     return true;
   }
 
@@ -1318,27 +1646,34 @@ body.snow-on .snow-layer{display:block}
     var d = DATA[state.level];
     var m1 = countCorrect('m1') * d.m1.points;
     var m2 = countCorrect('m2') * d.m2.points;
-    var m3 = countCorrect('m3') * d.m3.points;
+    var m3 = m3aCorrect() * d.m3.partA.points + m3bScore();
     var m4 = countCorrect('m4') * d.m4.points;
-    var m5Done = m5HasNote();
-    var m5 = m5Done ? d.max.m5 : 0;
+    var m5 = countCorrect('m5') * d.m5.points;
+    var m6Done = m6HasNote();
+    var m6 = m6Done ? d.max.m6 : 0;
     return {
-      m1: m1, m2: m2, m3: m3, m4: m4, m5: m5,
-      m1Max: d.max.m1, m2Max: d.max.m2, m3Max: d.max.m3, m4Max: d.max.m4, m5Max: d.max.m5,
-      m1Done: allAnswered('m1'), m2Done: allAnswered('m2'), m3Done: allAnswered('m3'), m4Done: allAnswered('m4'), m5Done: m5Done,
-      total: m1 + m2 + m3 + m4 + m5,
-      max: d.max.m1 + d.max.m2 + d.max.m3 + d.max.m4 + d.max.m5
+      m1: m1, m2: m2, m3: m3, m4: m4, m5: m5, m6: m6,
+      m1Max: d.max.m1, m2Max: d.max.m2, m3Max: d.max.m3, m4Max: d.max.m4, m5Max: d.max.m5, m6Max: d.max.m6,
+      m1Done: allAnswered('m1'), m2Done: allAnswered('m2'), m3Done: allAnswered('m3'),
+      m4Done: allAnswered('m4'), m5Done: allAnswered('m5'), m6Done: m6Done,
+      total: m1 + m2 + m3 + m4 + m5 + m6,
+      max: d.max.m1 + d.max.m2 + d.max.m3 + d.max.m4 + d.max.m5 + d.max.m6
     };
   }
 
   function progressUnits() {
     var d = DATA[state.level];
     var n = 0;
-    ['m1', 'm2', 'm3', 'm4'].forEach(function (k) {
-      state[k].answers.forEach(function (a) { if (a !== null) n++; });
-    });
-    if (m5HasNote()) n++;
-    var total = d.m1.questions.length + d.m2.questions.length + d.m3.questions.length + d.m4.questions.length + 1;
+    state.m1.answers.forEach(function (a) { if (a !== null) n++; });
+    state.m2.answers.forEach(function (a) { if (a !== null) n++; });
+    state.m3.aAnswers.forEach(function (a) { if (a !== null) n++; });
+    state.m3.bAnswers.forEach(function (a) { if (a !== null) n++; });
+    state.m4.answers.forEach(function (a) { if (a !== null) n++; });
+    state.m5.answers.forEach(function (a) { if (a !== null) n++; });
+    if (m6HasNote()) n++;
+    var total = d.m1.questions.length + d.m2.questions.length +
+      d.m3.partA.questions.length + d.m3.partB.questions.length +
+      d.m4.questions.length + d.m5.questions.length + 1;
     return { done: n, total: total };
   }
 
@@ -1354,14 +1689,14 @@ body.snow-on .snow-layer{display:block}
       m1Score: sc.m1,
       m2Score: sc.m2,
       m3Score: sc.m3,
-      m4Score: sc.m4,
-      m5Done: sc.m5Done ? '완료' : '미완료',
+      m4Score: sc.m4 + sc.m5,
+      m5Done: sc.m6Done ? '완료' : '미완료',
       melodyNotes: melodyPayload()
     };
   }
 
   function melodyPayload() {
-    return state.m5.slots.map(function (v) {
+    return state.m6.slots.map(function (v) {
       if (v === null) return '빈칸';
       if (v === 'R') return '쉼';
       return koPlain(v);
@@ -1428,22 +1763,22 @@ body.snow-on .snow-layer{display:block}
     return html;
   }
 
-  function missionHead(mi, descHtml) {
+  function missionHead(mi, descHtml, extra) {
     var m = MISSIONS[mi - 1];
-    var d = DATA[state.level];
     var countHtml = '';
     var dotsHtml = '';
-    if (mi < 5) {
+    if (extra) {
+      countHtml = extra.countHtml || '';
+      dotsHtml = extra.dotsHtml || '';
+    } else {
       var key = 'm' + mi;
-      var total = d[key].questions.length;
+      var total = DATA[state.level][key].questions.length;
       var cur = state[key].q;
       countHtml = '문항 <b>' + (cur + 1) + '</b> / ' + total;
       for (var i = 0; i < total; i++) {
         var done = state[key].answers[i] !== null;
         dotsHtml += '<span class="qdot' + (done ? ' done' : '') + (i === cur ? ' cur' : '') + '">' + (done ? '✓' : (i + 1)) + '</span>';
       }
-    } else {
-      countHtml = '자유 만들기';
     }
     var html = '<div class="mhead">' +
       '<div class="mh-top"><span class="mtag">MISSION ' + m.no + '</span><span class="mcount">' + countHtml + '</span></div>' +
@@ -1456,18 +1791,48 @@ body.snow-on .snow-layer{display:block}
 
   function nextBtnLabel(mi, isLast) {
     if (!isLast) return '다음 문항 →';
-    var labels = [
-      '미션 01 완료! 다음 미션으로 →',
-      '미션 02 완료! 다음 미션으로 →',
-      '미션 03 완료! 다음 미션으로 →',
-      '미션 04 완료! 멜로디 만들러 가기 →'
-    ];
-    return labels[mi - 1];
+    var labels = {
+      1: '미션 01 완료! 다음 미션으로 →',
+      2: '미션 02 완료! 리듬으로 →',
+      4: '미션 04 완료! 틀린 음 탐정으로 →',
+      5: '미션 05 완료! 멜로디 만들러 가기 →'
+    };
+    return labels[mi] || '다음 미션으로 →';
   }
 
   /* ==========================================================================
-     Mission 01 — 귀 열기 · 단음 맞히기
+     Mission 01 — 귀 열기 · 단음 맞히기 (EASY 8문항 8음 / HARD 10문항 13음)
      ========================================================================== */
+  function m1PadHtml(d, chosen, graded, target) {
+    function mk(step) {
+      var cls = 'pad-btn';
+      var dis = '';
+      if (graded) {
+        if (step === target) cls += ' ok';
+        else if (step === chosen) cls += ' bad';
+        else cls += ' dim';
+        dis = ' disabled';
+      }
+      return '<button type="button" class="' + cls + '" data-act="m1-ans" data-step="' + step + '"' + dis + '>' + koName(step) + '</button>';
+    }
+    if (d.options.length <= 8) {
+      var out = '';
+      for (var i = 0; i < d.options.length; i++) out += mk(d.options[i]);
+      return '<div class="pad pad-8">' + out + '</div>';
+    }
+    var low = [], mid = [], high = [];
+    d.options.forEach(function (s) {
+      if (s < 0) low.push(mk(s));
+      else if (s > 6) high.push(mk(s));
+      else mid.push(mk(s));
+    });
+    var html = '';
+    if (low.length) html += '<div class="pad-group"><span class="pad-group-label">낮은 솔 · 낮은 라 · 낮은 시</span><div class="pad pad-3">' + low.join('') + '</div></div>';
+    if (mid.length) html += '<div class="pad-group"><span class="pad-group-label">가운데 도 ~ 시 (7음)</span><div class="pad pad-4">' + mid.join('') + '</div></div>';
+    if (high.length) html += '<div class="pad-group"><span class="pad-group-label">높은 도 · 높은 레 · 높은 미</span><div class="pad pad-3">' + high.join('') + '</div></div>';
+    return html;
+  }
+
   function renderM1() {
     var d = DATA[state.level].m1;
     var q = state.m1.q;
@@ -1478,21 +1843,10 @@ body.snow-on .snow-layer{display:block}
     var isLast = (q === d.questions.length - 1);
 
     var desc = state.level === 'EASY'
-      ? '‘가운데 도’를 먼저 듣고, 이어서 들려주는 미스터리 음이 어떤 계이름인지 맞혀 보세요. 보기는 도·레·미·파·솔 다섯 음이에요.'
-      : '‘가운데 도’를 먼저 듣고, 미스터리 음이 어떤 계이름인지 맞혀 보세요. 보기는 도부터 높은 도까지 여덟 음이에요.';
+      ? '‘가운데 도’를 먼저 듣고, 이어서 들려주는 미스터리 음이 어떤 계이름인지 맞혀 보세요. 보기는 도부터 높은 도까지 여덟 음이에요.'
+      : '‘가운데 도’를 먼저 듣고, 미스터리 음이 어떤 계이름인지 맞혀 보세요. 보기는 낮은 솔부터 높은 미까지 열세 음이에요.';
 
-    var padHtml = '';
-    d.options.forEach(function (step) {
-      var cls = 'pad-btn';
-      var dis = '';
-      if (graded) {
-        if (step === target) cls += ' ok';
-        else if (step === chosen) cls += ' bad';
-        else cls += ' dim';
-        dis = ' disabled';
-      }
-      padHtml += '<button type="button" class="' + cls + '" data-act="m1-ans" data-step="' + step + '"' + dis + '>' + koName(step) + '</button>';
-    });
+    var padHtml = m1PadHtml(d, chosen, graded, target);
 
     var fb = '';
     if (graded) {
@@ -1525,7 +1879,7 @@ body.snow-on .snow-layer{display:block}
           listenBtn('m1-ref', '기준음 듣기(가운데 도)', 'btn-blue') +
           listenBtn('m1-mystery', '미스터리 음 듣기', 'btn-gold') +
         '</div>' +
-        '<div class="pad pad-' + d.options.length + '">' + padHtml + '</div>' +
+        padHtml +
         fb +
       '</div>' +
     '</section>';
@@ -1550,8 +1904,8 @@ body.snow-on .snow-layer{display:block}
     var mode = d.mode;
 
     var desc = mode === 'direction'
-      ? '두 소리를 듣고 소리가 올라가는지, 내려가는지, 같은 음인지 맞혀 보세요.'
-      : '두 소리를 듣고 두 음이 몇 도 떨어져 있는지 숫자로 맞혀 보세요. 2도·3도·4도·5도·8도 중에서 골라요.';
+      ? '두 소리를 듣고 소리가 올라가는지, 내려가는지, 같은 음인지 맞혀 보세요. 낮은 솔부터 높은 도까지의 소리가 나와요.'
+      : '두 소리를 듣고 두 음이 몇 도 떨어져 있는지 숫자로 맞혀 보세요. 2도·3도·4도·5도·6도·7도·8도 중에서 골라요.';
 
     var optsHtml = '';
     if (mode === 'direction') {
@@ -1566,7 +1920,7 @@ body.snow-on .snow-layer{display:block}
         }
         optsHtml += '<button type="button" class="' + cls + '" data-act="m2-ans" data-v="' + c.v + '"' + dis + '>' + c.label + '</button>';
       });
-      optsHtml = '<div class="opt-list">' + optsHtml + '</div>';
+      optsHtml = '<div class="opt-row cols-3">' + optsHtml + '</div>';
     } else {
       d.choices.forEach(function (c) {
         var cls = 'opt-btn';
@@ -1579,7 +1933,7 @@ body.snow-on .snow-layer{display:block}
         }
         optsHtml += '<button type="button" class="' + cls + '" data-act="m2-ans" data-v="' + c + '"' + dis + '>' + c + '도</button>';
       });
-      optsHtml = '<div class="opt-row">' + optsHtml + '</div>';
+      optsHtml = '<div class="opt-grid cols-4">' + optsHtml + '</div>';
     }
 
     var fb = '';
@@ -1625,7 +1979,7 @@ body.snow-on .snow-layer{display:block}
   }
 
   /* ==========================================================================
-     Mission 03 — 리듬 듣고 악보 고르기
+     Mission 03 — 리듬 듣고 악보 고르기 & 리듬 탭 따라 치기
      ========================================================================== */
   function rhythmCardSVG(card) {
     var W = 320, H = 104;
@@ -1676,18 +2030,97 @@ body.snow-on .snow-layer{display:block}
     return out;
   }
 
-  function renderM3() {
+  /* 4박 리듬 카드에서 '소리가 나는 박자 위치' 목록 (8분음표 쌍은 0.5박 간격 두 번) */
+  function tapPositions(card) {
+    var pos = 0, out = [], i;
+    for (i = 0; i < card.length; i++) {
+      var ev = card[i];
+      if (ev === 'eighthPair') { out.push(pos); out.push(pos + 0.5); pos += 1; }
+      else if (ev === 'quarterRest') { pos += 1; }
+      else { out.push(pos); pos += RHYTHM[ev]; }
+    }
+    return out;
+  }
+  function normalizeExpected(card) {
+    var p = tapPositions(card);
+    if (!p.length) return [];
+    var base = p[0];
+    return p.map(function (x) { return Math.round((x - base) * 100) / 100; });
+  }
+
+  /* 리듬 카드 하나를 재생 (예비 카운트 지원, 박자 점 1·2·3·4 점멸) */
+  function playCardRhythm(card, btn, dotsSel, beat, countIn) {
+    var pb = startTimeline(btn, 0.1);
+    if (!pb) return;
+    var pre = countIn ? 4 : 0;
+    var i, tBeat = 0;
+    if (pre) {
+      for (i = 0; i < 4; i++) clickTone(pb, i * beat, i === 0, 'count');
+    }
+    for (i = 0; i < card.length; i++) {
+      var ev = card[i];
+      var startBeat = pre + tBeat;
+      if (ev === 'eighthPair') {
+        clickTone(pb, startBeat * beat, false, 'rhythm');
+        playTone(pb, 'piano', 4, startBeat * beat, beat * 0.42, 0.8);
+        clickTone(pb, (startBeat + 0.5) * beat, false, 'rhythm');
+        playTone(pb, 'piano', 4, (startBeat + 0.5) * beat, beat * 0.42, 0.72);
+      } else if (ev === 'quarterRest') {
+        /* 쉼: 소리 없음 */
+      } else {
+        var b = RHYTHM[ev];
+        var acc = (tBeat === 0);
+        clickTone(pb, startBeat * beat, acc, 'rhythm');
+        playTone(pb, 'piano', 4, startBeat * beat, Math.min(b * beat * 0.9, 1.4), acc ? 0.95 : 0.85);
+      }
+      tBeat += RHYTHM[ev];
+    }
+    var barStart = pre * beat;
+    var dots = dotsSel ? qsa(dotsSel + ' .bdot') : [];
+    var total = barStart + 4 * beat + 0.35;
+    runTimeline(pb, total, function (el) {
+      var bi = -1;
+      if (el >= barStart && el < barStart + 4 * beat) {
+        bi = Math.floor((el - barStart) / beat);
+        if (bi > 3) bi = 3;
+      }
+      for (var k = 0; k < dots.length; k++) {
+        var on = (k === bi);
+        if (dots[k].classList.contains('on') !== on) dots[k].classList.toggle('on', on);
+      }
+    }, function () {
+      for (var k2 = 0; k2 < dots.length; k2++) dots[k2].classList.remove('on');
+    });
+  }
+
+  function m3Head() {
     var d = DATA[state.level].m3;
-    var q = state.m3.q;
+    var aTotal = d.partA.questions.length, bTotal = d.partB.questions.length;
+    var cur = state.m3.phase === 'A' ? state.m3.aq : aTotal + state.m3.bq;
+    var dots = '';
+    for (var i = 0; i < aTotal + bTotal; i++) {
+      var done = (i < aTotal) ? (state.m3.aAnswers[i] !== null) : (state.m3.bAnswers[i - aTotal] !== null);
+      dots += '<span class="qdot' + (done ? ' done' : '') + (i === cur ? ' cur' : '') + '">' + (done ? '✓' : (i + 1)) + '</span>';
+    }
+    var count = state.m3.phase === 'A'
+      ? '악보 고르기 <b>' + (state.m3.aq + 1) + '</b> / ' + aTotal
+      : '탭 따라치기 <b>' + (state.m3.bq + 1) + '</b> / ' + bTotal;
+    var desc = state.m3.phase === 'A'
+      ? (state.level === 'EASY'
+          ? '4박자 리듬을 듣고, 들린 리듬과 똑같은 리듬 카드를 골라 보세요. 이어서 리듬을 직접 따라 치는 미션이 있어요.'
+          : '8분음표와 쉼표가 섞인 4박자 리듬을 듣고, 똑같은 리듬 카드를 골라 보세요. 이어서 직접 따라 치는 미션이 있어요.')
+      : '짧은 4박 리듬을 귀로 듣고, 북 패드를 직접 두드려 똑같이 따라 쳐 보세요! 한 박씩 맞는지 채점해 줘요.';
+    return missionHead(3, desc, { countHtml: count, dotsHtml: dots });
+  }
+
+  function renderM3A() {
+    var d = DATA[state.level].m3.partA;
+    var q = state.m3.aq;
     var qd = d.questions[q];
-    var chosen = state.m3.answers[q];
+    var chosen = state.m3.aAnswers[q];
     var graded = chosen !== null;
     var ok = graded && chosen === qd.correct;
     var isLast = (q === d.questions.length - 1);
-
-    var desc = state.level === 'EASY'
-      ? '4박자 리듬을 듣고, 들린 리듬과 똑같은 리듬 카드를 골라 보세요.'
-      : '8분음표와 쉼표가 섞인 4박자 리듬을 듣고, 똑같은 리듬 카드를 골라 보세요.';
 
     var cardsHtml = '';
     for (var i = 0; i < qd.cards.length; i++) {
@@ -1698,7 +2131,7 @@ body.snow-on .snow-layer{display:block}
         else if (i === chosen) { cls += ' bad'; mark = '<span class="rc-mark bad">' + IC_X + '</span>'; }
         else cls += ' dim';
       }
-      cardsHtml += '<button type="button" class="' + cls + '" data-act="m3-ans" data-idx="' + i + '"' + (graded ? ' disabled' : '') + ' aria-label="' + (i + 1) + '번째 리듬 카드">' +
+      cardsHtml += '<button type="button" class="' + cls + '" data-act="m3a-ans" data-idx="' + i + '"' + (graded ? ' disabled' : '') + ' aria-label="' + (i + 1) + '번째 리듬 카드">' +
         rhythmCardSVG(qd.cards[i]) + mark + '</button>';
     }
 
@@ -1711,25 +2144,25 @@ body.snow-on .snow-layer{display:block}
         ? '4박자 리듬을 정확히 맞혔어요!'
         : '초록색으로 표시된 카드가 정답이에요. ‘정답 리듬 다시 듣기’로 다시 들어 보세요.';
       if (isLast) {
-        var sc = calcScores();
-        descFb += '<br><b>미션 03을 모두 풀었어요! 이번 미션 점수는 ' + sc.m3 + ' / ' + sc.m3Max + '점이에요.</b>';
+        var na = m3aCorrect();
+        descFb += '<br><b>리듬 듣고 악보 고르기 완료! ' + na + ' / ' + d.questions.length + '개 정답(+' + (na * d.points) + '점). 이제 리듬을 직접 따라 쳐 보세요!</b>';
       }
       fb = fbBlock({
         ok: ok,
         title: ok ? '정답이에요!' : '아쉬워요!',
         desc: descFb,
         pts: ok ? ('+' + d.points + '점') : '',
-        extra: listenBtn('m3-replay', '정답 리듬 다시 듣기', 'btn-gold'),
-        nextLabel: nextBtnLabel(3, isLast)
+        extra: listenBtn('m3a-replay', '정답 리듬 다시 듣기', 'btn-gold'),
+        nextLabel: isLast ? '리듬 탭 따라 치기로 →' : '다음 문항 →'
       });
     }
 
     return '<section class="mission">' +
-      missionHead(3, desc) +
+      m3Head() +
       '<div class="qcard">' +
         '<div class="listen-panel">' +
           '<div class="listen-row">' +
-            listenBtn('m3-play', '리듬 듣기', 'btn-blue') +
+            listenBtn('m3a-play', '리듬 듣기', 'btn-blue') +
             '<button type="button" class="count-btn' + (state.m3.countIn ? ' on' : '') + '" data-act="m3-count" aria-pressed="' + (state.m3.countIn ? 'true' : 'false') + '">예비 카운트<b>' + (state.m3.countIn ? '켜짐' : '꺼짐') + '</b></button>' +
           '</div>' +
           '<div class="beats" id="beatDots" aria-hidden="true">' + beatsHtml + '</div>' +
@@ -1745,9 +2178,327 @@ body.snow-on .snow-layer{display:block}
     '</section>';
   }
 
+  /* --- Part B: 리듬 탭 따라 치기 --- */
+  function tlPos(beat) {
+    var pct = (beat / 4) * 100;
+    if (pct < 0) pct = 0;
+    if (pct > 100) pct = 100;
+    return Math.round(pct * 10) / 10;
+  }
+
+  function tapTimelineHTML(res) {
+    var expected = res ? res.expected : null;
+    var taps = res ? res.taps : (state.m3.bTaps || []);
+    var tapStat = res ? res.tapStatus : null;
+    var html = '<div class="tl-track tl-exp">';
+    if (expected) {
+      for (var i = 0; i < expected.length; i++) {
+        var st = res.verdicts[i].status;
+        html += '<span class="tl-dot exp ' + st + '" style="left:' + tlPos(expected[i]) + '%"></span>';
+      }
+    }
+    html += '</div>';
+    html += '<div class="tl-rail">';
+    for (var b = 0; b < 4; b++) html += '<span class="tl-tick" style="left:' + (b === 3 ? 75 : b * 25) + '%">' + (b + 1) + '</span>';
+    html += '</div>';
+    html += '<div class="tl-track tl-mine">';
+    for (var j = 0; j < taps.length; j++) {
+      var cls = tapStat ? tapStat[j] : 'live';
+      html += '<span class="tl-dot mine ' + cls + '" style="left:' + tlPos(taps[j]) + '%"></span>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function updateTapTimeline() {
+    var el = byId('tapTl');
+    if (!el || !state) return;
+    el.innerHTML = tapTimelineHTML(null);
+    var c = byId('tapCount');
+    if (c) c.textContent = String(state.m3.bTaps.length);
+  }
+
+  function judgeTaps(expected, taps, tol, maxPts) {
+    var verdicts = expected.map(function (b) { return { beat: b, status: 'miss', tapBeat: null, diff: 0 }; });
+    var tapStatus = taps.map(function () { return 'extra'; });
+    var usedExp = {}, usedTap = {};
+    var i, j;
+    /* 1) 허용 오차 안의 박자 맞추기 (가까운 탭끼리) */
+    for (i = 0; i < expected.length; i++) {
+      var best = -1, bestD = 1e9;
+      for (j = 0; j < taps.length; j++) {
+        if (usedTap[j]) continue;
+        var d = Math.abs(taps[j] - expected[i]);
+        if (d <= tol && d < bestD) { bestD = d; best = j; }
+      }
+      if (best >= 0) {
+        usedTap[best] = true; usedExp[i] = true;
+        verdicts[i].status = 'ok'; verdicts[i].tapBeat = taps[best]; verdicts[i].diff = taps[best] - expected[i];
+        tapStatus[best] = 'ok';
+      }
+    }
+    /* 2) 빗나간 박자: 가까운 탭을 찾아 빠름/느림으로 분류 */
+    var nearWin = Math.max(1.0, tol * 3);
+    for (i = 0; i < expected.length; i++) {
+      if (usedExp[i]) continue;
+      var best2 = -1, bestD2 = 1e9;
+      for (j = 0; j < taps.length; j++) {
+        if (usedTap[j]) continue;
+        var d2 = Math.abs(taps[j] - expected[i]);
+        if (d2 <= nearWin && d2 < bestD2) { bestD2 = d2; best2 = j; }
+      }
+      if (best2 >= 0) {
+        usedTap[best2] = true; usedExp[i] = true;
+        var dir = (taps[best2] < expected[i]) ? 'fast' : 'slow';
+        verdicts[i].status = dir; verdicts[i].tapBeat = taps[best2]; verdicts[i].diff = taps[best2] - expected[i];
+        tapStatus[best2] = dir;
+      }
+    }
+    var matched = 0;
+    for (i = 0; i < verdicts.length; i++) if (verdicts[i].status === 'ok') matched++;
+    var denom = Math.max(expected.length, taps.length);
+    var score = denom ? Math.floor(maxPts * matched / denom + 1e-9) : 0;
+    return {
+      expected: expected, taps: taps, tol: tol,
+      verdicts: verdicts, tapStatus: tapStatus,
+      matched: matched, expectedCount: expected.length, tapCount: taps.length,
+      score: score, max: maxPts
+    };
+  }
+
+  function verdictSummary(res) {
+    var map = { ok: '맞음', fast: '빠름', slow: '느림', miss: '못 침' };
+    var parts = [];
+    for (var i = 0; i < res.verdicts.length; i++) parts.push(map[res.verdicts[i].status]);
+    var extraCount = 0;
+    for (var j = 0; j < res.tapStatus.length; j++) if (res.tapStatus[j] === 'extra') extraCount++;
+    var txt = '정답 박자 판정 → ' + parts.join(' · ');
+    if (extraCount > 0) txt += '<br>정답 박자보다 ' + extraCount + '번 더 쳤어요.';
+    return txt;
+  }
+
+  function renderM3B() {
+    var d = DATA[state.level].m3.partB;
+    var q = state.m3.bq;
+    var res = state.m3.bAnswers[q];
+    var graded = res !== null;
+    var isLast = (q === d.questions.length - 1);
+
+    var beatsHtml = '';
+    for (var b = 0; b < 4; b++) beatsHtml += '<span class="bdot" data-b="' + b + '">' + (b + 1) + '</span>';
+
+    var body;
+    if (!graded) {
+      body = '<div class="tap-pad-wrap"><button type="button" id="tapPad" class="tap-pad" aria-label="리듬 패드, 리듬에 맞춰 누르세요">' +
+          '<span class="tap-ic" aria-hidden="true">🥁</span><span class="tap-tx">여기를 톡!</span></button></div>' +
+        '<div class="tap-meta">내가 친 횟수 <b id="tapCount">' + state.m3.bTaps.length + '</b>번 · 잠시 멈추면 자동으로 채점돼요</div>' +
+        '<div class="tap-tl" id="tapTl">' + tapTimelineHTML(null) + '</div>' +
+        '<div class="tl-legend"><span class="lg-mine"><i></i>금색 점 = 내가 친 박자</span><span class="lg-exp"><i></i>남색 점 = 정답 박자 (채점 후)</span></div>' +
+        '<div class="m3b-subacts"><button type="button" class="btn btn-ghost" data-act="m3b-reset">다시 치기</button></div>';
+    } else {
+      var perfect = (res.matched === res.expectedCount && res.taps.length === res.expectedCount);
+      var descFb = perfect ? '4박 리듬을 정확히 따라 쳤어요! 박자 감각이 아주 좋아요!' : verdictSummary(res);
+      if (isLast) {
+        var sc = calcScores();
+        descFb += '<br><b>미션 03을 모두 풀었어요! 이번 미션 점수는 ' + sc.m3 + ' / ' + sc.m3Max + '점이에요.</b>';
+      }
+      body = '<div class="tap-tl" id="tapTl">' + tapTimelineHTML(res) + '</div>' +
+        '<div class="tl-legend"><span class="lg-exp"><i></i>남색 점 = 정답 박자</span><span class="lg-mine"><i></i>금색 점 = 내가 친 박자</span></div>' +
+        fbBlock({
+          ok: perfect,
+          title: perfect ? '정답이에요!' : (res.matched > 0 ? '아쉬워요, 조금 어긋났어요!' : '아쉬워요!'),
+          desc: descFb,
+          pts: res.score > 0 ? ('+' + res.score + '점') : '',
+          extra: listenBtn('m3b-replay', '정답 리듬 다시 듣기', 'btn-gold'),
+          nextLabel: isLast ? '미션 03 완료! 화음 탐정으로 →' : '다음 문항 →'
+        });
+    }
+
+    return '<section class="mission">' +
+      m3Head() +
+      '<div class="qcard">' +
+        '<div class="listen-panel">' +
+          '<div class="listen-row">' +
+            listenBtn('m3b-play', '리듬 듣기', 'btn-blue') +
+            '<button type="button" class="count-btn' + (state.m3.countIn ? ' on' : '') + '" data-act="m3-count" aria-pressed="' + (state.m3.countIn ? 'true' : 'false') + '">예비 카운트<b>' + (state.m3.countIn ? '켜짐' : '꺼짐') + '</b></button>' +
+          '</div>' +
+          '<div class="beats" id="beatDots" aria-hidden="true">' + beatsHtml + '</div>' +
+          '<p class="listen-note">' + (state.m3.countIn
+            ? '예비 카운트 4번 뒤에 리듬이 시작돼요. 박자 점 1·2·3·4가 함께 반짝여요.'
+            : '박자 점 1·2·3·4가 리듬에 맞춰 반짝여요.') + '</p>' +
+        '</div>' +
+        '<h3 class="qtitle">들려준 리듬을 그대로 따라 쳐 보세요!</h3>' +
+        '<p class="qhint">‘리듬 듣기’로 먼저 들어 본 뒤, 북 패드를 리듬에 맞춰 <b>여기를 톡!</b> 누르세요. 첫 번째 톡이 시작 박자예요.</p>' +
+        body +
+      '</div>' +
+    '</section>';
+  }
+
+  function renderM3() {
+    if (state.m3.phase === 'A') return renderM3A();
+    return renderM3B();
+  }
+
   /* ==========================================================================
-     Mission 04 — 틀린 음 탐정!
+     Mission 04 — 화음 탐정! (여러 음이 함께 울리는 소리)
      ========================================================================== */
+  function chordSetDur(midis, arp, tRel) {
+    if (arp) return tRel + 0.4 * (midis.length - 1) + 0.9 + 0.5;
+    return tRel + 1.4 + 0.5;
+  }
+  function playChordSet(pb, midis, tRel, arp) {
+    var n = midis.length;
+    var i;
+    if (arp) {
+      for (i = 0; i < n; i++) playFreq(pb, 'piano', midiFreq(midis[i]), tRel + i * 0.4, 0.9, 0.9);
+      return chordSetDur(midis, true, tRel);
+    }
+    var vel = n >= 3 ? 0.78 : (n === 2 ? 0.86 : 0.95);
+    for (i = 0; i < n; i++) playFreq(pb, 'piano', midiFreq(midis[i]), tRel, 1.4, vel);
+    return chordSetDur(midis, false, tRel);
+  }
+
+  function playM4(kind, btn) {
+    var qd = DATA[state.level].m4.questions[state.m4.q];
+    var pb = startTimeline(btn, 0.08);
+    if (!pb) return;
+    var two = (qd.type === 'compare' || qd.type === 'higher');
+    var t = 0;
+    if (kind === 'ab' || ((kind === 'all' || kind === 'replay') && two)) {
+      playChordSet(pb, qd.a, 0, false);
+      t = playChordSet(pb, qd.b, 1.6, false);
+      runTimeline(pb, t, null, null);
+      return;
+    }
+    if (kind === 'all' || kind === 'replay') {
+      t = playChordSet(pb, qd.notes, 0, false);
+      runTimeline(pb, t, null, null);
+      return;
+    }
+    if (kind === 'arp') {
+      t = playChordSet(pb, qd.notes, 0, true);
+      runTimeline(pb, t, null, null);
+      return;
+    }
+    if (kind === 'a-all') { t = playChordSet(pb, qd.a, 0, false); runTimeline(pb, t, null, null); return; }
+    if (kind === 'a-arp') { t = playChordSet(pb, qd.a, 0, true); runTimeline(pb, t, null, null); return; }
+    if (kind === 'b-all') { t = playChordSet(pb, qd.b, 0, false); runTimeline(pb, t, null, null); return; }
+    if (kind === 'b-arp') { t = playChordSet(pb, qd.b, 0, true); runTimeline(pb, t, null, null); return; }
+  }
+
+  function renderM4() {
+    var d = DATA[state.level].m4;
+    var q = state.m4.q;
+    var qd = d.questions[q];
+    var chosen = state.m4.answers[q];
+    var graded = chosen !== null;
+    var ok = graded && chosen === qd.answer;
+    var isLast = (q === d.questions.length - 1);
+    var two = (qd.type === 'compare' || qd.type === 'higher');
+
+    var desc = state.level === 'EASY'
+      ? '여러 음이 함께 울리는 소리(화음)를 귀로 살펴보는 시간이에요. 소리가 몇 개인지, 어떤 느낌인지 맞혀 보세요.'
+      : '여러 음이 함께 울리는 소리를 자세히 듣고, 음의 개수·높은 음·두 화음의 차이를 맞혀 보세요.';
+
+    var listen;
+    if (two) {
+      listen = '<div class="listen-grid">' +
+          listenBtn('m4-a-all', 'A 화음 듣기', 'btn-blue') +
+          listenBtn('m4-b-all', 'B 화음 듣기', 'btn-blue') +
+          listenBtn('m4-a-arp', 'A 펼쳐 듣기', 'btn-ghost') +
+          listenBtn('m4-b-arp', 'B 펼쳐 듣기', 'btn-ghost') +
+        '</div>' +
+        '<div class="listen-row single" style="margin-bottom:12px">' + listenBtn('m4-ab', 'A → B 이어 듣기', 'btn-gold') + '</div>';
+    } else {
+      listen = '<div class="listen-row">' +
+          listenBtn('m4-all', '동시에 듣기', 'btn-blue') +
+          listenBtn('m4-arp', '하나씩 펼쳐 듣기', 'btn-ghost') +
+        '</div>';
+    }
+
+    var optsHtml = '';
+    var maxLen = 0;
+    qd.options.forEach(function (o) { if (o.label.length > maxLen) maxLen = o.label.length; });
+    qd.options.forEach(function (o) {
+      var cls = 'opt-btn';
+      var dis = '';
+      if (graded) {
+        if (o.v === qd.answer) cls += ' ok';
+        else if (o.v === chosen) cls += ' bad';
+        else cls += ' dim';
+        dis = ' disabled';
+      }
+      optsHtml += '<button type="button" class="' + cls + '" data-act="m4-ans" data-v="' + o.v + '"' + dis + '>' + o.label + '</button>';
+    });
+    var optWrap;
+    if (maxLen > 7) optWrap = '<div class="opt-col">' + optsHtml + '</div>';
+    else if (qd.options.length === 3) optWrap = '<div class="opt-row cols-3">' + optsHtml + '</div>';
+    else optWrap = '<div class="opt-grid cols-2">' + optsHtml + '</div>';
+
+    var qtitle = qd.type === 'count' ? '동시에 울린 음은 몇 개일까요?'
+      : qd.type === 'feel' ? '어떤 느낌이 더 가깝나요?'
+      : qd.type === 'high' ? '두 음 중 더 높은 음은 무엇일까요?'
+      : qd.type === 'compare' ? '두 화음은 같을까요, 다를까요?'
+      : 'A 화음과 B 화음, 어느 쪽이 더 높을까요?';
+    var qhint = qd.type === 'count' || qd.type === 'feel'
+      ? '‘동시에 듣기’로 함께 울리는 소리를 듣고, ‘하나씩 펼쳐 듣기’로 음을 하나씩 확인해 보세요.'
+      : qd.type === 'high'
+        ? '‘동시에 듣기’처럼 두 음을 함께 듣고, ‘하나씩 펼쳐 듣기’로 음을 하나씩 들으며 더 높은 음을 찾아보세요.'
+        : '‘A 화음 듣기·B 화음 듣기’는 두 음을 동시에, ‘A 펼쳐 듣기·B 펼쳐 듣기’는 음을 하나씩 들려줘요. A → B 이어 듣기로 나란히 비교해 보세요.';
+
+    var fb = '';
+    if (graded) {
+      var descFb = (ok ? '' : ('정답은 <b>' + qd.answerLabel + '</b>이었어요.<br>')) + qd.fb;
+      if (isLast) {
+        var sc = calcScores();
+        descFb += '<br><b>미션 04를 모두 풀었어요! 이번 미션 점수는 ' + sc.m4 + ' / ' + sc.m4Max + '점이에요.</b>';
+      }
+      fb = fbBlock({
+        ok: ok,
+        title: ok ? '정답이에요!' : '아쉬워요!',
+        desc: descFb,
+        pts: ok ? ('+' + d.points + '점') : '',
+        extra: listenBtn('m4-replay', '다시 듣기', 'btn-gold'),
+        nextLabel: nextBtnLabel(4, isLast)
+      });
+    }
+
+    return '<section class="mission">' +
+      missionHead(4, desc) +
+      '<div class="qcard">' +
+        '<h3 class="qtitle">' + qtitle + '</h3>' +
+        '<p class="qhint">' + qhint + '</p>' +
+        listen +
+        optWrap +
+        fb +
+      '</div>' +
+    '</section>';
+  }
+
+  /* ==========================================================================
+     Mission 05 — 틀린 음 탐정! (오선지 악보 + 덧줄)
+     ========================================================================== */
+  function ledgerLinesSvg(step, x, bottomY, sp, bottomStep) {
+    var out = '';
+    var navy = '#1F3044';
+    var k, ls, ly;
+    for (k = 1; k <= 6; k++) {
+      ls = bottomStep - 2 * k;
+      if (step <= ls) {
+        ly = bottomY + k * sp;
+        out += '<line x1="' + fmt(x - 10.5) + '" y1="' + fmt(ly) + '" x2="' + fmt(x + 10.5) + '" y2="' + fmt(ly) + '" stroke="' + navy + '" stroke-width="1.3"/>';
+      } else break;
+    }
+    for (k = 1; k <= 4; k++) {
+      ls = bottomStep + 8 + 2 * k;
+      if (step >= ls) {
+        ly = bottomY - (4 + k) * sp;
+        out += '<line x1="' + fmt(x - 10.5) + '" y1="' + fmt(ly) + '" x2="' + fmt(x + 10.5) + '" y2="' + fmt(ly) + '" stroke="' + navy + '" stroke-width="1.3"/>';
+      } else break;
+    }
+    return out;
+  }
+
   function staffQuestionSVG(qd, graded, chosen) {
     var W = 360, H = 158;
     var topY = 30, sp = 13, half = sp / 2;
@@ -1758,7 +2509,7 @@ body.snow-on .snow-layer{display:block}
     var n = qd.notes.length;
     var colW = (xRight - xLeft) / n;
     var navy = '#1F3044';
-    var out = '<svg class="staff-svg" id="m4Staff" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="높은음자리표 오선지 악보. 음표를 눌러 범인을 고르세요.">';
+    var out = '<svg class="staff-svg" id="m5Staff" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="높은음자리표 오선지 악보. 음표를 눌러 범인을 고르세요.">';
 
     /* 오선 5줄 */
     for (var l = 0; l < 5; l++) {
@@ -1795,7 +2546,8 @@ body.snow-on .snow-layer{display:block}
         else if (i === chosen) { cls += ' wrong'; stateTxt = ', 고른 음'; }
       }
       var label = (i + 1) + '번째 음' + stateTxt;
-      out += '<g class="' + cls + '" data-act="m4-note" data-idx="' + i + '" role="button" tabindex="' + (graded ? '-1' : '0') + '" aria-label="' + label + '"' + (graded ? ' aria-disabled="true"' : '') + '>' +
+      out += ledgerLinesSvg(step, x, bottomY, sp, bottomStep);
+      out += '<g class="' + cls + '" data-act="m5-note" data-idx="' + i + '" role="button" tabindex="' + (graded ? '-1' : '0') + '" aria-label="' + label + '"' + (graded ? ' aria-disabled="true"' : '') + '>' +
         '<rect class="hit" x="' + fmt(xLeft + i * colW) + '" y="' + (topY - 12) + '" width="' + fmt(colW) + '" height="' + (H - topY + 12) + '"/>' +
         '<circle class="halo" cx="' + fmt(x) + '" cy="' + fmt(y) + '" r="16"/>' +
         '<circle class="ring" cx="' + fmt(x) + '" cy="' + fmt(y) + '" r="18"/>' +
@@ -1810,30 +2562,32 @@ body.snow-on .snow-layer{display:block}
     return out;
   }
 
-  function renderM4() {
-    var d = DATA[state.level].m4;
-    var q = state.m4.q;
+  function renderM5() {
+    var d = DATA[state.level].m5;
+    var q = state.m5.q;
     var qd = d.questions[q];
-    var chosen = state.m4.answers[q];
+    var chosen = state.m5.answers[q];
     var graded = chosen !== null;
     var ok = graded && chosen === qd.culprit;
     var isLast = (q === d.questions.length - 1);
 
-    var desc = '악보를 보며 연주를 들어 보세요. 악보와 다르게 들린 음 하나를 오선지 위에서 콕 눌러 잡아내면 돼요!';
+    var desc = state.level === 'EASY'
+      ? '악보를 보며 연주를 들어 보세요. 악보와 다르게 들린 음 하나를 오선지 위에서 콕 눌러 잡아내면 돼요!'
+      : '6음짜리 악보예요. 낮은 음의 덧줄까지 잘 살펴보고, 악보와 다르게 들린 음 하나를 찾아 잡아내세요!';
 
     var fb = '';
     if (graded) {
       var culpritName = koName(qd.notes[qd.culprit]);
       var wrongName = koName(qd.wrong);
       var extra = '<div class="cmp-row">' +
-        listenBtn('m4-orig', '원래 악보 소리', 'btn-blue') +
-        listenBtn('m4-wrong', '틀린 소리', 'btn-gold') +
+        listenBtn('m5-orig', '원래 악보 소리', 'btn-blue') +
+        listenBtn('m5-wrong', '틀린 소리', 'btn-gold') +
         '</div>';
       var descFb = (ok ? '바로 그 음이에요! ' : '') +
         '<b>' + (qd.culprit + 1) + '번째 음</b>이 범인이었어요.<br>악보에는 <b>' + culpritName + '</b>인데, 연주에서는 <b>' + wrongName + '</b>로 다르게 울렸어요.';
       if (isLast) {
         var sc = calcScores();
-        descFb += '<br><b>미션 04를 모두 풀었어요! 이번 미션 점수는 ' + sc.m4 + ' / ' + sc.m4Max + '점이에요.</b>';
+        descFb += '<br><b>미션 05를 모두 풀었어요! 이번 미션 점수는 ' + sc.m5 + ' / ' + sc.m5Max + '점이에요.</b>';
       }
       fb = fbBlock({
         ok: ok,
@@ -1841,65 +2595,74 @@ body.snow-on .snow-layer{display:block}
         desc: descFb,
         pts: ok ? ('+' + d.points + '점') : '',
         extra: extra,
-        nextLabel: nextBtnLabel(4, isLast)
+        nextLabel: nextBtnLabel(5, isLast)
       });
     }
 
     return '<section class="mission">' +
-      missionHead(4, desc) +
+      missionHead(5, desc) +
       '<div class="qcard">' +
         '<h3 class="qtitle">악보와 다르게 들린 음을 찾아라!</h3>' +
         '<p class="qhint">‘연주 듣기’를 누르면 들리는 대로 음표가 하나씩 빛나요. 악보와 다르게 들린 음표를 콕 눌러 보세요.</p>' +
         '<div class="staff-card">' + staffQuestionSVG(qd, graded, chosen) + '</div>' +
-        '<div class="listen-row single">' + listenBtn('m4-play', '연주 듣기', 'btn-blue') + '</div>' +
+        '<div class="listen-row single">' + listenBtn('m5-play', '연주 듣기', 'btn-blue') + '</div>' +
         fb +
       '</div>' +
     '</section>';
   }
 
   /* ==========================================================================
-     Mission 05 — 나만의 오르골·피아노 멜로디 만들기
+     Mission 06 — 나만의 멜로디 만들기 (16칸 = 4마디)
      ========================================================================== */
-  function renderM5() {
+  function renderM6() {
     var d = DATA[state.level];
-    var sl = state.m5.slots;
-    var active = state.m5.active;
-    var done = m5HasNote();
-    var timbre = state.m5.timbre;
+    var sl = state.m6.slots;
+    var active = state.m6.active;
+    var done = m6HasNote();
+    var timbre = state.m6.timbre;
+    var tempo = state.m6.tempo;
     var sc = calcScores();
 
-    var desc = '8칸 보드에 음을 하나씩 찍어 나만의 멜로디를 만들어 보세요. 음을 1개 이상 찍으면 ✓ 표시와 함께 10점을 받아요!';
+    var desc = '16칸(4마디) 보드에 음을 하나씩 찍어 나만의 멜로디를 만들어 보세요. 음을 1개 이상 찍으면 ✓ 표시와 함께 10점을 받아요!';
 
-    var slotsHtml = '';
-    for (var i = 0; i < 8; i++) {
-      var v = sl[i];
-      var cls = 'slot';
-      var inner = '';
-      var stTxt = ' 비어 있음';
-      if (v === null) {
-        cls += ' empty';
-        inner = '<span class="slot-note blank">＋</span>';
-      } else if (v === 'R') {
-        cls += ' rest';
-        inner = '<span class="slot-note">쉼</span>';
-        stTxt = ' 쉼';
-      } else {
-        cls += ' filled';
-        var nm = koName(v);
-        inner = '<span class="slot-note' + (nm.length > 2 ? ' small' : '') + '">' + nm + '</span>' +
-                '<span class="pbar" style="height:' + (4 + v * 1.7) + 'px"></span>';
-        stTxt = ' ' + nm;
+    var rowsHtml = '';
+    for (var bar = 0; bar < 4; bar++) {
+      rowsHtml += '<div class="bar-row"><span class="bar-no">' + (bar + 1) + '마디</span><div class="bar-slots">';
+      for (var j = 0; j < 4; j++) {
+        var i = bar * 4 + j;
+        var v = sl[i];
+        var cls = 'slot';
+        var inner = '';
+        var stTxt = ' 비어 있음';
+        if (v === null) {
+          cls += ' empty';
+          inner = '<span class="slot-note blank">＋</span>';
+        } else if (v === 'R') {
+          cls += ' rest';
+          inner = '<span class="slot-note">쉼</span>';
+          stTxt = ' 쉼';
+        } else {
+          cls += ' filled';
+          var nm = koName(v);
+          inner = '<span class="slot-note' + (nm.length > 2 ? ' small' : '') + '">' + nm + '</span>' +
+                  '<span class="pbar" style="height:' + (3 + v * 1.3) + 'px"></span>';
+          stTxt = ' ' + nm;
+        }
+        if (i === active) cls += ' sel';
+        rowsHtml += '<button type="button" class="' + cls + '" data-act="m6-slot" data-i="' + i + '" aria-label="' + (i + 1) + '번 칸' + stTxt + '" aria-pressed="' + (i === active ? 'true' : 'false') + '">' +
+          '<span class="slot-no">' + (i + 1) + '</span>' + inner + '</button>';
       }
-      if (i === active) cls += ' sel';
-      slotsHtml += '<button type="button" class="' + cls + '" data-act="m5-slot" data-i="' + i + '" aria-label="' + (i + 1) + '번 칸' + stTxt + '" aria-pressed="' + (i === active ? 'true' : 'false') + '">' +
-        '<span class="slot-no">' + (i + 1) + '</span>' + inner + '</button>';
+      rowsHtml += '</div></div>';
     }
 
-    var palHtml = '';
-    for (var s = 0; s <= 7; s++) {
-      palHtml += '<button type="button" class="pal-btn" data-act="m5-note" data-v="' + s + '">' + koName(s) + '</button>';
+    var pal7 = '', pal4 = '';
+    for (var s = 0; s <= 6; s++) {
+      pal7 += '<button type="button" class="pal-btn" data-act="m6-note" data-v="' + s + '">' + koName(s) + '</button>';
     }
-    palHtml += '<button type="button" class="pal-btn rest" data-act="m5-note" data-v="R">쉼</button>';
+    for (var s2 = 7; s2 <= 9; s2++) {
+      pal4 += '<button type="button" class="pal-btn" data-act="m6-note" data-v="' + s2 + '">' + koName(s2) + '</button>';
+    }
+    pal4 += '<button type="button" class="pal-btn rest" data-act="m6-note" data-v="R">쉼</button>';
 
     var curActive = sl[active];
     var guideHtml;
@@ -1908,50 +2671,60 @@ body.snow-on .snow-layer{display:block}
     else guideHtml = '<b>' + (active + 1) + '번 칸</b>을 바꿀 음을 골라 보세요.';
 
     var confirmHtml = '';
-    if (state.m5.confirmSubmit && !done) {
+    if (state.m6.confirmSubmit && !done) {
       confirmHtml = '<div class="submit-confirm" role="alert">' +
         '<p>아직 멜로디가 비어 있어요.<br>이대로 제출하면 멜로디 점수는 0점(미완료)이에요.</p>' +
         '<div class="sc-row">' +
-          '<button type="button" class="btn btn-ghost" data-act="m5-submit-cancel">계속 만들기</button>' +
-          '<button type="button" class="btn btn-gold" data-act="m5-submit-force">이대로 제출</button>' +
+          '<button type="button" class="btn btn-ghost" data-act="m6-submit-cancel">계속 만들기</button>' +
+          '<button type="button" class="btn btn-gold" data-act="m6-submit-force">이대로 제출</button>' +
         '</div>' +
       '</div>';
     }
 
     return '<section class="mission">' +
-      missionHead(5, desc) +
+      missionHead(6, desc, { countHtml: '자유 만들기', dotsHtml: '' }) +
       '<div class="qcard">' +
-        '<div class="m5-top">' +
-          '<div class="timbre" role="group" aria-label="음색 선택">' +
-            '<button type="button" class="timbre-btn' + (timbre === 'piano' ? ' on' : '') + '" data-act="m5-timbre" data-t="piano" aria-pressed="' + (timbre === 'piano' ? 'true' : 'false') + '">피아노</button>' +
-            '<button type="button" class="timbre-btn' + (timbre === 'musicbox' ? ' on' : '') + '" data-act="m5-timbre" data-t="musicbox" aria-pressed="' + (timbre === 'musicbox' ? 'true' : 'false') + '">오르골</button>' +
+        '<div class="m6-toggles">' +
+          '<div class="seg-row"><span class="seg-lb">소리</span>' +
+            '<div class="timbre" role="group" aria-label="음색 선택">' +
+              '<button type="button" class="timbre-btn' + (timbre === 'piano' ? ' on' : '') + '" data-act="m6-timbre" data-t="piano" aria-pressed="' + (timbre === 'piano' ? 'true' : 'false') + '">피아노</button>' +
+              '<button type="button" class="timbre-btn' + (timbre === 'musicbox' ? ' on' : '') + '" data-act="m6-timbre" data-t="musicbox" aria-pressed="' + (timbre === 'musicbox' ? 'true' : 'false') + '">오르골</button>' +
+            '</div>' +
           '</div>' +
-          (done ? '<span class="m5-badge done">✓ 멜로디 완성! +10점</span>' : '<span class="m5-badge wait">첫 음을 찍어 보세요</span>') +
+          '<div class="seg-row"><span class="seg-lb">빠르기</span>' +
+            '<div class="timbre" role="group" aria-label="빠르기 선택">' +
+              '<button type="button" class="timbre-btn' + (tempo === 'slow' ? ' on' : '') + '" data-act="m6-tempo" data-t="slow" aria-pressed="' + (tempo === 'slow' ? 'true' : 'false') + '">느리게</button>' +
+              '<button type="button" class="timbre-btn' + (tempo === 'normal' ? ' on' : '') + '" data-act="m6-tempo" data-t="normal" aria-pressed="' + (tempo === 'normal' ? 'true' : 'false') + '">보통</button>' +
+              '<button type="button" class="timbre-btn' + (tempo === 'fast' ? ' on' : '') + '" data-act="m6-tempo" data-t="fast" aria-pressed="' + (tempo === 'fast' ? 'true' : 'false') + '">빠르게</button>' +
+            '</div>' +
+          '</div>' +
         '</div>' +
-        '<div class="board" id="m5Board">' + slotsHtml + '</div>' +
-        '<div class="m5-guide"><span>' + guideHtml + '</span><button type="button" class="mini-link" data-act="m5-clear-slot">이 칸 비우기</button></div>' +
-        '<div class="palette">' + palHtml + '</div>' +
+        '<div class="m6-status">' + (done ? '<span class="m5-badge done">✓ 멜로디 완성! +10점</span>' : '<span class="m5-badge wait">첫 음을 찍어 보세요</span>') + '</div>' +
+        '<div class="board-16" id="m6Board">' + rowsHtml + '</div>' +
+        '<div class="m5-guide"><span>' + guideHtml + '</span><button type="button" class="mini-link" data-act="m6-clear-slot">이 칸 비우기</button></div>' +
+        '<div class="palette-7">' + pal7 + '</div>' +
+        '<div class="palette-4">' + pal4 + '</div>' +
         '<div class="m5-actions">' +
-          '<button type="button" class="btn btn-listen btn-blue btn-block" data-act="m5-play" id="btnMelodyPlay">' +
+          '<button type="button" class="btn btn-listen btn-blue btn-block" data-act="m6-play" id="btnMelodyPlay">' +
             '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
             '<span class="btn-tx">▶ 내 멜로디 연주하기</span>' +
           '</button>' +
           '<div class="m5-subacts">' +
-            '<button type="button" class="btn btn-ghost" data-act="m5-random">🎲 랜덤 멜로디 추천</button>' +
-            '<button type="button" class="btn btn-ghost" data-act="m5-clear">지우기</button>' +
+            '<button type="button" class="btn btn-ghost" data-act="m6-random">🎲 랜덤 멜로디 추천</button>' +
+            '<button type="button" class="btn btn-ghost" data-act="m6-clear">지우기</button>' +
           '</div>' +
         '</div>' +
         '<div class="submit-box">' +
           confirmHtml +
           '<p class="submit-note">지금까지의 점수는 <b>' + sc.total + ' / ' + sc.max + '점</b>이에요.<br>결과를 제출하고 수사를 마무리해요!</p>' +
-          '<button type="button" class="btn-submit" data-act="m5-submit">결과 제출하고 수사 완료하기</button>' +
+          '<button type="button" class="btn-submit" data-act="m6-submit">결과 제출하고 수사 완료하기</button>' +
         '</div>' +
       '</div>' +
     '</section>';
   }
 
   /* ==========================================================================
-     상단 바 렌더링
+     상단 바 (6개 미션 탭) 렌더링
      ========================================================================== */
   function renderTopbar() {
     var sc = calcScores();
@@ -1970,13 +2743,14 @@ body.snow-on .snow-layer{display:block}
     byId('progressFill').style.width = pct + '%';
     byId('progressBar').setAttribute('aria-valuenow', String(pct));
 
-    var flags = [sc.m1Done, sc.m2Done, sc.m3Done, sc.m4Done, sc.m5Done];
+    var flags = [sc.m1Done, sc.m2Done, sc.m3Done, sc.m4Done, sc.m5Done, sc.m6Done];
     var html = '';
-    for (var i = 0; i < 5; i++) {
-      var cls = 'stp' + (flags[i] ? ' done' : '') + ((i + 1) === mi ? ' cur' : '');
-      html += '<li class="' + cls + '"><span class="stp-dot">' + (flags[i] ? '✓' : (i + 1)) + '</span><span class="stp-lb">' + MISSIONS[i].short + '</span></li>';
+    for (var i = 0; i < 6; i++) {
+      var cls = 'mtab' + (flags[i] ? ' done' : '') + ((i + 1) === mi ? ' cur' : '');
+      html += '<button type="button" class="' + cls + '" data-act="tab" data-mi="' + (i + 1) + '" aria-pressed="' + ((i + 1) === mi ? 'true' : 'false') + '">' +
+        '<span class="mtab-no">' + MISSIONS[i].no + '</span><span class="mtab-lb">' + MISSIONS[i].short + '</span></button>';
     }
-    byId('stepper').innerHTML = html;
+    byId('mtabs').innerHTML = html;
   }
 
   function renderApp() {
@@ -1989,8 +2763,10 @@ body.snow-on .snow-layer{display:block}
     else if (state.mission === 2) html = renderM2();
     else if (state.mission === 3) html = renderM3();
     else if (state.mission === 4) html = renderM4();
-    else html = renderM5();
+    else if (state.mission === 5) html = renderM5();
+    else html = renderM6();
     byId('main').innerHTML = html;
+    bindTapPad();
   }
 
   function scrollFeedback() {
@@ -2006,9 +2782,9 @@ body.snow-on .snow-layer{display:block}
      완료 화면
      ========================================================================== */
   function melodyStripHTML() {
-    var slots = state.m5.slots;
+    var slots = state.m6.slots;
     var out = '';
-    for (var i = 0; i < 8; i++) {
+    for (var i = 0; i < 16; i++) {
       var v = slots[i];
       var cls = 'dm-chip';
       var tx = '';
@@ -2039,21 +2815,24 @@ body.snow-on .snow-layer{display:block}
 
     var subline = esc(state.name) + (state.grade ? ' · ' + esc(state.grade) : '') + ' · ' + state.level;
 
+    var m3aTotal = d.m3.partA.questions.length;
+    var m3bMax = d.m3.partB.questions.length * d.m3.partB.points;
     var stats = [
       { no: '01', name: MISSIONS[0].name, score: sc.m1 + ' / ' + sc.m1Max + '점', sub: d.m1.questions.length + '문항 중 ' + countCorrect('m1') + '개 정답' },
       { no: '02', name: MISSIONS[1].name, score: sc.m2 + ' / ' + sc.m2Max + '점', sub: d.m2.questions.length + '문항 중 ' + countCorrect('m2') + '개 정답' },
-      { no: '03', name: MISSIONS[2].name, score: sc.m3 + ' / ' + sc.m3Max + '점', sub: d.m3.questions.length + '문항 중 ' + countCorrect('m3') + '개 정답' },
+      { no: '03', name: '리듬 탐정', score: sc.m3 + ' / ' + sc.m3Max + '점', sub: '악보 ' + m3aCorrect() + '/' + m3aTotal + ' · 탭 ' + m3bScore() + '/' + m3bMax + '점' },
       { no: '04', name: MISSIONS[3].name, score: sc.m4 + ' / ' + sc.m4Max + '점', sub: d.m4.questions.length + '문항 중 ' + countCorrect('m4') + '개 정답' },
-      { no: '05', name: MISSIONS[4].name, score: sc.m5 + ' / ' + sc.m5Max + '점', sub: sc.m5Done ? '멜로디 완성 ✓' : '멜로디 미완성' }
+      { no: '05', name: MISSIONS[4].name, score: sc.m5 + ' / ' + sc.m5Max + '점', sub: d.m5.questions.length + '문항 중 ' + countCorrect('m5') + '개 정답' },
+      { no: '06', name: MISSIONS[5].name, score: sc.m6 + ' / ' + sc.m6Max + '점', sub: sc.m6Done ? '멜로디 완성 ✓ (16칸)' : '멜로디 미완성' }
     ];
     var rowsHtml = stats.map(function (s) {
       return '<li><span class="dr-l"><span class="dr-no">' + s.no + '</span><span class="dr-name">' + s.name + '</span></span>' +
         '<span class="dr-r"><span class="dr-score">' + s.score + '</span><span class="dr-sub">' + s.sub + '</span></span></li>';
     }).join('');
 
-    var hasMelody = m5HasNote();
+    var hasMelody = m6HasNote();
     var melodyHtml = '<div class="sheet-card">' +
-      '<h3>내 멜로디</h3>' +
+      '<h3>내 멜로디 (16칸)</h3>' +
       melodyStripHTML() +
       '<p class="melody-plain">' + (hasMelody ? melodyPayload() : '아직 멜로디를 만들지 않았어요.') + '</p>' +
       '<button type="button" class="btn btn-listen btn-blue btn-block" data-act="done-play"' + (hasMelody ? '' : ' disabled') + '>' +
@@ -2087,7 +2866,7 @@ body.snow-on .snow-layer{display:block}
         '<div class="score-center"><b>' + sc.total + '</b><span>/ ' + sc.max + '점 · ' + pct + '%</span></div>' +
       '</div>' +
       '<p class="done-msg">' + msg + '</p>' +
-      '<div class="sheet-card"><h3>미션별 점수</h3><ul class="dlist">' + rowsHtml + '</ul></div>' +
+      '<div class="sheet-card"><h3>6개 미션별 점수</h3><ul class="dlist">' + rowsHtml + '</ul></div>' +
       melodyHtml +
       sendHtml +
       '<div class="done-actions">' +
@@ -2118,9 +2897,9 @@ body.snow-on .snow-layer{display:block}
   function playTestSound(btn) {
     var pb = startTimeline(btn, 0.06);
     if (!pb) return;
-    var steps = [0, 2, 4, 7];
+    var steps = [0, 2, 4, 7, 9];
     for (var i = 0; i < steps.length; i++) playTone(pb, 'musicbox', steps[i], i * 0.17, 0.6, 1);
-    runTimeline(pb, 0.17 * 3 + 1.2, null, null);
+    runTimeline(pb, 0.17 * 4 + 1.2, null, null);
   }
 
   function playM2(kind, btn) {
@@ -2139,57 +2918,28 @@ body.snow-on .snow-layer{display:block}
     }
   }
 
-  function playRhythm(btn) {
-    var d = DATA[state.level].m3;
-    var qd = d.questions[state.m3.q];
-    var card = qd.cards[qd.correct];
-    var beat = 0.62;
-    var pre = state.m3.countIn ? 4 : 0;
-    var pb = startTimeline(btn, 0.1);
-    if (!pb) return;
-    var i, tBeat = 0;
-    if (pre) {
-      for (i = 0; i < 4; i++) clickTone(pb, i * beat, i === 0, 'count');
-    }
-    for (i = 0; i < card.length; i++) {
-      var ev = card[i];
-      var startBeat = pre + tBeat;
-      if (ev === 'eighthPair') {
-        clickTone(pb, startBeat * beat, false, 'rhythm');
-        playTone(pb, 'piano', 4, startBeat * beat, beat * 0.42, 0.8);
-        clickTone(pb, (startBeat + 0.5) * beat, false, 'rhythm');
-        playTone(pb, 'piano', 4, (startBeat + 0.5) * beat, beat * 0.42, 0.72);
-      } else if (ev === 'quarterRest') {
-        /* 쉼: 소리 없음 */
-      } else {
-        var b = RHYTHM[ev];
-        var acc = (tBeat === 0);
-        clickTone(pb, startBeat * beat, acc, 'rhythm');
-        playTone(pb, 'piano', 4, startBeat * beat, Math.min(b * beat * 0.9, 1.4), acc ? 0.95 : 0.85);
-      }
-      tBeat += RHYTHM[ev];
-    }
-    var barStart = pre * beat;
-    var dots = qsa('#beatDots .bdot');
-    var total = barStart + 4 * beat + 0.35;
-    runTimeline(pb, total, function (el) {
-      var bi = -1;
-      if (el >= barStart && el < barStart + 4 * beat) {
-        bi = Math.floor((el - barStart) / beat);
-        if (bi > 3) bi = 3;
-      }
-      for (var k = 0; k < dots.length; k++) {
-        var on = (k === bi);
-        if (dots[k].classList.contains('on') !== on) dots[k].classList.toggle('on', on);
-      }
-    }, function () {
-      for (var k2 = 0; k2 < dots.length; k2++) dots[k2].classList.remove('on');
-    });
+  function playPartA(btn) {
+    var d = DATA[state.level].m3.partA;
+    var qd = d.questions[state.m3.aq];
+    playCardRhythm(qd.cards[qd.correct], btn, '#beatDots', 0.62, state.m3.countIn);
   }
 
-  function playM4(mode, btn) {
-    var d = DATA[state.level].m4;
-    var qd = d.questions[state.m4.q];
+  function playPartB(btn) {
+    var d = DATA[state.level].m3.partB;
+    var qd = d.questions[state.m3.bq];
+    playCardRhythm(qd.card, btn, '#beatDots', d.beatSec, state.m3.countIn);
+  }
+
+  function playTapSound() {
+    var pb = startTimeline(null, 0.01);
+    if (!pb) return;
+    drumTone(pb, 0, 1);
+    runTimeline(pb, 0.25, null, null);
+  }
+
+  function playM5(mode, btn) {
+    var d = DATA[state.level].m5;
+    var qd = d.questions[state.m5.q];
     var perf = qd.notes.slice();
     if (mode !== 'orig') perf[qd.culprit] = qd.wrong;
     var n = perf.length;
@@ -2197,7 +2947,7 @@ body.snow-on .snow-layer{display:block}
     var pb = startTimeline(btn, 0.1);
     if (!pb) return;
     for (var i = 0; i < n; i++) playTone(pb, 'piano', perf[i], i * beat, beat * 0.88, 0.95);
-    var groups = qsa('#m4Staff .sn');
+    var groups = qsa('#m5Staff .sn');
     var total = n * beat + 0.55;
     runTimeline(pb, total, function (el) {
       var idx = (el < 0) ? -1 : Math.floor(el / beat);
@@ -2212,7 +2962,7 @@ body.snow-on .snow-layer{display:block}
   }
 
   function playMelody(btn, sel) {
-    var slots = state.m5.slots;
+    var slots = state.m6.slots;
     var last = -1, anyNote = false, i;
     for (i = 0; i < slots.length; i++) {
       if (slots[i] !== null) last = i;
@@ -2222,8 +2972,8 @@ body.snow-on .snow-layer{display:block}
       toast('먼저 칸에 음을 하나 이상 찍어 주세요!');
       return;
     }
-    var beat = 0.5;
-    var timbre = state.m5.timbre;
+    var beat = MELODY_TEMPO[state.m6.tempo] || 0.52;
+    var timbre = state.m6.timbre;
     var pb = startTimeline(btn, 0.08);
     if (!pb) return;
     for (i = 0; i <= last; i++) {
@@ -2291,9 +3041,10 @@ body.snow-on .snow-layer{display:block}
     if (!state) return;
     if (state.submitStatus === 'sending') return;
     cancelPlayback();
+    clearTapTimer();
     var payload = buildPayload();
     state.lastPayload = payload;
-    state.m5.confirmSubmit = false;
+    state.m6.confirmSubmit = false;
     if (!CONFIG.endpoint) {
       state.submitStatus = 'local';
       showDone();
@@ -2352,11 +3103,12 @@ body.snow-on .snow-layer{display:block}
     setScreen('app');
     renderApp();
     window.scrollTo(0, 0);
-    toast(coverLevel + ' 난이도로 수사를 시작해요!');
+    toast(coverLevel + ' 난이도로 50분 청음 특강을 시작해요!');
   }
 
   function againToCover() {
     cancelPlayback();
+    clearTapTimer();
     state = null;
     byId('coverName').value = '';
     byId('coverGrade').value = '';
@@ -2369,6 +3121,7 @@ body.snow-on .snow-layer{display:block}
   function tryOtherLevel() {
     if (!state) return;
     cancelPlayback();
+    clearTapTimer();
     var nl = state.level === 'EASY' ? 'HARD' : 'EASY';
     var nm = state.name, gr = state.grade;
     state = freshState(nm, gr, nl);
@@ -2404,10 +3157,10 @@ body.snow-on .snow-layer{display:block}
     scrollFeedback();
   }
 
-  function answerM3(el) {
+  function answerM3A(el) {
     var st = state.m3;
-    if (st.answers[st.q] !== null) return;
-    st.answers[st.q] = parseInt(el.getAttribute('data-idx'), 10);
+    if (st.aAnswers[st.aq] !== null) return;
+    st.aAnswers[st.aq] = parseInt(el.getAttribute('data-idx'), 10);
     cancelPlayback();
     renderApp();
     scrollFeedback();
@@ -2415,6 +3168,15 @@ body.snow-on .snow-layer{display:block}
 
   function answerM4(el) {
     var st = state.m4;
+    if (st.answers[st.q] !== null) return;
+    st.answers[st.q] = el.getAttribute('data-v');
+    cancelPlayback();
+    renderApp();
+    scrollFeedback();
+  }
+
+  function answerM5(el) {
+    var st = state.m5;
     if (st.answers[st.q] !== null) return;
     st.answers[st.q] = parseInt(el.getAttribute('data-idx'), 10);
     cancelPlayback();
@@ -2431,97 +3193,199 @@ body.snow-on .snow-layer{display:block}
 
   function onNext() {
     cancelPlayback();
+    clearTapTimer();
     var mi = state.mission;
-    if (mi >= 1 && mi <= 4) {
+    if (mi === 1 || mi === 2 || mi === 4 || mi === 5) {
       var key = 'm' + mi;
       var list = DATA[state.level][key].questions;
       if (state[key].q < list.length - 1) state[key].q += 1;
       else state.mission = mi + 1;
+    } else if (mi === 3) {
+      if (state.m3.phase === 'A') {
+        var la = DATA[state.level].m3.partA.questions;
+        if (state.m3.aq < la.length - 1) state.m3.aq += 1;
+        else { state.m3.phase = 'B'; state.m3.bq = 0; state.m3.bTaps = []; }
+      } else {
+        var lb = DATA[state.level].m3.partB.questions;
+        if (state.m3.bq < lb.length - 1) { state.m3.bq += 1; state.m3.bTaps = []; }
+        else state.mission = 4;
+      }
     }
     renderApp();
     window.scrollTo(0, 0);
   }
 
   /* ==========================================================================
-     Mission 05 동작
+     Mission 03 Part B — 탭 등록 · 자동 채점
+     ========================================================================== */
+  function clearTapTimer() {
+    if (state && state.m3 && state.m3.bTimer) {
+      clearTimeout(state.m3.bTimer);
+      state.m3.bTimer = 0;
+    }
+  }
+
+  function registerTap() {
+    if (!state || state.m3.phase !== 'B' || state.mission !== 3) return;
+    var d = DATA[state.level].m3.partB;
+    var q = state.m3.bq;
+    if (state.m3.bAnswers[q] !== null) return;
+    var now = perfNow();
+    if (!state.m3.bTaps.length) {
+      state.m3.bTapStart = now;
+      cancelPlayback();
+    }
+    var beat = d.beatSec;
+    var beatPos = (now - state.m3.bTapStart) / 1000 / beat;
+    state.m3.bTaps.push(Math.round(beatPos * 100) / 100);
+    if (!currentPlayback) playTapSound();
+    updateTapTimeline();
+    if (state.m3.bTimer) clearTimeout(state.m3.bTimer);
+    var delay = Math.max(1300, beat * 1000 * 2.1);
+    state.m3.bTimer = setTimeout(function () {
+      if (!state) return;
+      if (state.m3.phase !== 'B' || state.m3.bq !== q || state.m3.bAnswers[q] !== null) return;
+      judgeTapQ();
+    }, delay);
+  }
+
+  function judgeTapQ() {
+    if (!state) return;
+    var d = DATA[state.level].m3.partB;
+    var q = state.m3.bq;
+    if (state.m3.bAnswers[q] !== null) return;
+    var card = d.questions[q].card;
+    var expected = normalizeExpected(card);
+    var taps = state.m3.bTaps.slice();
+    var res = judgeTaps(expected, taps, d.tolerance, d.points);
+    res.card = card.slice();
+    state.m3.bAnswers[q] = res;
+    clearTapTimer();
+    state.m3.bTaps = [];
+    if (state.mission === 3 && state.m3.phase === 'B') {
+      renderApp();
+      scrollFeedback();
+    }
+  }
+
+  function resetTapQ() {
+    if (!state || state.m3.phase !== 'B') return;
+    var q = state.m3.bq;
+    if (state.m3.bAnswers[q] !== null) return;
+    clearTapTimer();
+    state.m3.bTaps = [];
+    cancelPlayback();
+    renderApp();
+    toast('처음부터 다시 칠 수 있어요!');
+  }
+
+  function bindTapPad() {
+    var pad = byId('tapPad');
+    if (!pad || !pad.addEventListener) return;
+    function handler(e) {
+      if (e && e.preventDefault) { try { e.preventDefault(); } catch (err) {} }
+      registerTap();
+    }
+    if (window.PointerEvent) {
+      pad.addEventListener('pointerdown', handler, { passive: false });
+    } else {
+      pad.addEventListener('touchstart', handler, { passive: false });
+      pad.addEventListener('mousedown', handler);
+    }
+    pad.addEventListener('keydown', function (e) {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); registerTap(); }
+    });
+  }
+
+  /* ==========================================================================
+     Mission 06 동작
      ========================================================================== */
   function firstNoteStep() {
-    var sl = state.m5.slots;
+    var sl = state.m6.slots;
     for (var i = 0; i < sl.length; i++) if (typeof sl[i] === 'number') return sl[i];
     return 0;
   }
 
   function nextSlotIndex(from) {
-    var sl = state.m5.slots, i;
-    for (i = from + 1; i < 8; i++) if (sl[i] === null) return i;
+    var sl = state.m6.slots, i;
+    for (i = from + 1; i < 16; i++) if (sl[i] === null) return i;
     for (i = 0; i < from; i++) if (sl[i] === null) return i;
     return from;
   }
 
   function selectSlot(i) {
-    if (isNaN(i) || i < 0 || i > 7) return;
+    if (isNaN(i) || i < 0 || i > 15) return;
     cancelPlayback();
-    state.m5.active = i;
-    state.m5.confirmSubmit = false;
+    state.m6.active = i;
+    state.m6.confirmSubmit = false;
     renderApp();
-    var v = state.m5.slots[i];
-    if (typeof v === 'number') previewTone(v, state.m5.timbre);
+    var v = state.m6.slots[i];
+    if (typeof v === 'number') previewTone(v, state.m6.timbre);
   }
 
   function assignNote(vRaw) {
     var v = (vRaw === 'R') ? 'R' : parseInt(vRaw, 10);
-    if (v !== 'R' && (isNaN(v) || v < 0 || v > 7)) return;
-    var before = m5HasNote();
+    if (v !== 'R' && (isNaN(v) || v < 0 || v > 9)) return;
+    var before = m6HasNote();
     cancelPlayback();
-    state.m5.slots[state.m5.active] = v;
-    state.m5.confirmSubmit = false;
-    state.m5.active = nextSlotIndex(state.m5.active);
+    state.m6.slots[state.m6.active] = v;
+    state.m6.confirmSubmit = false;
+    state.m6.active = nextSlotIndex(state.m6.active);
     renderApp();
-    if (v !== 'R') previewTone(v, state.m5.timbre);
-    if (!before && m5HasNote()) toast('첫 음을 찍었어요! 멜로디 완성 ✓ +10점');
+    if (v !== 'R') previewTone(v, state.m6.timbre);
+    if (!before && m6HasNote()) toast('첫 음을 찍었어요! 멜로디 완성 ✓ +10점');
   }
 
   function clearSlot() {
     cancelPlayback();
-    state.m5.slots[state.m5.active] = null;
-    state.m5.confirmSubmit = false;
+    state.m6.slots[state.m6.active] = null;
+    state.m6.confirmSubmit = false;
     renderApp();
   }
 
   function setTimbre(t) {
     var nt = (t === 'musicbox') ? 'musicbox' : 'piano';
-    if (state.m5.timbre === nt) {
+    if (state.m6.timbre === nt) {
       previewTone(firstNoteStep(), nt);
       return;
     }
     cancelPlayback();
-    state.m5.timbre = nt;
+    state.m6.timbre = nt;
     renderApp();
     previewTone(firstNoteStep(), nt);
     toast(nt === 'musicbox' ? '오르골 소리로 바꿨어요!' : '피아노 소리로 바꿨어요!');
   }
 
+  function setTempo(t) {
+    var nt = (t === 'slow' || t === 'fast') ? t : 'normal';
+    if (state.m6.tempo === nt) return;
+    cancelPlayback();
+    state.m6.tempo = nt;
+    renderApp();
+    toast(nt === 'slow' ? '느리게 연주해요!' : (nt === 'fast' ? '빠르게 연주해요!' : '보통 빠르기로 연주해요!'));
+  }
+
   function randomMelody() {
     cancelPlayback();
-    var cur = state.m5.slots.join(',');
+    var cur = state.m6.slots.join(',');
     var pick = null;
     for (var tries = 0; tries < 14; tries++) {
       var p = MELODY_PRESETS[Math.floor(Math.random() * MELODY_PRESETS.length)];
       if (p.join(',') !== cur) { pick = p; break; }
     }
     if (!pick) pick = MELODY_PRESETS[Math.floor(Math.random() * MELODY_PRESETS.length)];
-    state.m5.slots = pick.slice();
-    state.m5.active = 0;
-    state.m5.confirmSubmit = false;
+    state.m6.slots = pick.slice();
+    state.m6.active = 0;
+    state.m6.confirmSubmit = false;
     renderApp();
     toast('랜덤 멜로디를 채워 넣었어요! ▶ 연주해 들어 보세요.');
   }
 
   function clearMelody() {
     cancelPlayback();
-    state.m5.slots = [null, null, null, null, null, null, null, null];
-    state.m5.active = 0;
-    state.m5.confirmSubmit = false;
+    state.m6.slots = [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null];
+    state.m6.active = 0;
+    state.m6.confirmSubmit = false;
     renderApp();
     toast('보드를 비웠어요. 다시 멜로디를 만들어 보세요.');
   }
@@ -2529,13 +3393,23 @@ body.snow-on .snow-layer{display:block}
   function onSubmitClick() {
     if (!state) return;
     cancelPlayback();
-    if (!m5HasNote() && !state.m5.confirmSubmit) {
-      state.m5.confirmSubmit = true;
+    if (!m6HasNote() && !state.m6.confirmSubmit) {
+      state.m6.confirmSubmit = true;
       renderApp();
       scrollFeedback();
       return;
     }
     submitResults();
+  }
+
+  function switchTab(mi) {
+    if (!state) return;
+    if (isNaN(mi) || mi < 1 || mi > 6) return;
+    cancelPlayback();
+    state.mission = mi;
+    state.m6.confirmSubmit = false;
+    renderApp();
+    window.scrollTo(0, 0);
   }
 
   /* ==========================================================================
@@ -2556,6 +3430,8 @@ body.snow-on .snow-layer{display:block}
     if (!state) return;
 
     switch (act) {
+      case 'tab': switchTab(parseInt(el.getAttribute('data-mi'), 10)); break;
+
       case 'm1-ref': playSingleBtn(el, 'piano', 0, 0.95); break;
       case 'm1-mystery':
       case 'm1-replay': playSingleBtn(el, 'piano', DATA[state.level].m1.questions[state.m1.q], 1.05); break;
@@ -2566,29 +3442,43 @@ body.snow-on .snow-layer{display:block}
       case 'm2-replay': playM2('seq', el); break;
       case 'm2-ans': answerM2(el); break;
 
-      case 'm3-play':
-      case 'm3-replay': playRhythm(el); break;
+      case 'm3a-play':
+      case 'm3a-replay': playPartA(el); break;
+      case 'm3b-play':
+      case 'm3b-replay': playPartB(el); break;
       case 'm3-count': toggleCountIn(); break;
-      case 'm3-ans': answerM3(el); break;
+      case 'm3a-ans': answerM3A(el); break;
+      case 'm3b-reset': resetTapQ(); break;
 
-      case 'm4-play': playM4('wrong', el); break;
-      case 'm4-orig': playM4('orig', el); break;
-      case 'm4-wrong': playM4('wrong', el); break;
-      case 'm4-note': answerM4(el); break;
+      case 'm4-all': playM4('all', el); break;
+      case 'm4-arp': playM4('arp', el); break;
+      case 'm4-a-all': playM4('a-all', el); break;
+      case 'm4-a-arp': playM4('a-arp', el); break;
+      case 'm4-b-all': playM4('b-all', el); break;
+      case 'm4-b-arp': playM4('b-arp', el); break;
+      case 'm4-ab': playM4('ab', el); break;
+      case 'm4-replay': playM4('replay', el); break;
+      case 'm4-ans': answerM4(el); break;
+
+      case 'm5-play': playM5('wrong', el); break;
+      case 'm5-orig': playM5('orig', el); break;
+      case 'm5-wrong': playM5('wrong', el); break;
+      case 'm5-note': answerM5(el); break;
 
       case 'next': onNext(); break;
 
-      case 'm5-slot': selectSlot(parseInt(el.getAttribute('data-i'), 10)); break;
-      case 'm5-note': assignNote(el.getAttribute('data-v')); break;
-      case 'm5-clear-slot': clearSlot(); break;
-      case 'm5-timbre': setTimbre(el.getAttribute('data-t')); break;
-      case 'm5-play': playMelody(el, '#m5Board .slot'); break;
-      case 'm5-random': randomMelody(); break;
-      case 'm5-clear': clearMelody(); break;
-      case 'm5-submit': onSubmitClick(); break;
-      case 'm5-submit-force': submitResults(); break;
-      case 'm5-submit-cancel':
-        state.m5.confirmSubmit = false;
+      case 'm6-slot': selectSlot(parseInt(el.getAttribute('data-i'), 10)); break;
+      case 'm6-note': assignNote(el.getAttribute('data-v')); break;
+      case 'm6-clear-slot': clearSlot(); break;
+      case 'm6-timbre': setTimbre(el.getAttribute('data-t')); break;
+      case 'm6-tempo': setTempo(el.getAttribute('data-t')); break;
+      case 'm6-play': playMelody(el, '#m6Board .slot'); break;
+      case 'm6-random': randomMelody(); break;
+      case 'm6-clear': clearMelody(); break;
+      case 'm6-submit': onSubmitClick(); break;
+      case 'm6-submit-force': submitResults(); break;
+      case 'm6-submit-cancel':
+        state.m6.confirmSubmit = false;
         renderApp();
         break;
 
