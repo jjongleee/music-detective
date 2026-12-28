@@ -1645,7 +1645,7 @@ body.snow-on .snow-layer{display:block}
       var cx = x0 + (beatPos + b / 2) * beatW;
       if (ev === 'quarterRest') {
         out += '<g transform="translate(' + fmt1(cx) + ' ' + cy + ')">' +
-          '<path d="M 4 -27 L -5.5 -13 L 5 -4 L -6 9 C -3 16 4 17 6 23 C 7.5 27 5 31 1 33" fill="none" stroke="' + navy + '" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path transform="translate(-8 -33) scale(0.088)" fill="' + navy + '" stroke="' + navy + '" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M 64 11 C 59 15 58 20 64 28 C 93 64 113 94 113 115 C 113 142 93 171 58 209 C 51 217 48 225 48 232 C 48 241 53 249 62 259 L 138 349 C 118 340 97 336 78 336 C 46 336 22 356 22 389 C 22 419 42 456 88 503 C 96 511 107 506 105 496 C 99 472 95 450 95 432 C 95 402 114 384 142 384 C 162 384 185 393 205 408 C 214 415 225 406 218 396 L 122 276 C 150 245 170 214 170 185 C 170 163 158 140 132 108 L 80 14 C 76 7 69 7 64 11 Z"/>' +
           '</g>';
       } else if (ev === 'eighthPair') {
         var x1 = x0 + (beatPos + 0.27) * beatW;
