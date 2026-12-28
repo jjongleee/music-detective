@@ -647,6 +647,30 @@ body.snow-on .snow-layer{display:block}
 .opt-col{display:flex;flex-direction:column;gap:8px}
 .opt-col .opt-btn{min-height:56px;font-size:17.5px;padding:4px 8px;letter-spacing:-.01em}
 
+/* ---------- Mission 02: 3~4음 선율 윤곽 선택지 · 음 순서 점 ---------- */
+.opt-btn.contour-btn{justify-content:flex-start;gap:10px;padding:5px 12px;min-height:60px;text-align:left}
+.contour-btn .ct-arrow{
+  flex:0 0 76px;width:76px;text-align:center;
+  font-family:'Jua','Noto Sans KR',sans-serif;font-size:25px;line-height:1;letter-spacing:.03em;
+  color:var(--blue-deep);
+}
+.level-hard .contour-btn .ct-arrow{color:#8C3B3B}
+.contour-btn .ct-desc{font-family:'Noto Sans KR',sans-serif;font-size:12.5px;font-weight:700;line-height:1.3;letter-spacing:-.01em;word-break:keep-all}
+.contour-btn.ok .ct-arrow,.contour-btn.bad .ct-arrow{color:inherit}
+.contour-btn.bad .ct-arrow,.contour-btn.bad .ct-desc{text-decoration:line-through}
+.m2-notes{display:flex;justify-content:center;align-items:center;gap:10px;margin:-3px 0 12px;min-height:32px}
+.ndot{
+  width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Jua','Noto Sans KR',sans-serif;font-size:15px;color:var(--blue-deep);line-height:1;
+  background:#fff;border:2px solid #BCD8E9;
+  transition:transform .1s ease, background .1s ease, border-color .1s ease, box-shadow .1s ease;
+}
+.ndot.on{background:var(--gold);border-color:var(--gold);color:#291D0A;transform:scale(1.16);box-shadow:0 0 0 4px rgba(192,146,66,.24)}
+@media (max-width:359px){
+  .contour-btn .ct-arrow{flex-basis:62px;width:62px;font-size:21px}
+  .contour-btn .ct-desc{font-size:11.5px}
+}
+
 /* ---------- Mission 03 Part B: 리듬 탭 패드 + 타임라인 ---------- */
 .tap-pad-wrap{margin:4px 0 8px}
 .tap-pad{
@@ -909,13 +933,13 @@ body.snow-on .snow-layer{display:block}
         <div class="level-pick" role="radiogroup" aria-label="난이도 선택">
           <button type="button" class="level-card selected" data-act="pick-level" data-level="EASY" role="radio" aria-checked="true">
             <span class="lv-tag">EASY</span>
-            <span class="lv-desc">도~높은 도 8음 단음 · 방향<br>쉬운 리듬 · 화음 느낌 · 4~5음 탐정</span>
+            <span class="lv-desc">도~높은 도 8음 단음 · 방향·모양<br>쉬운 리듬 · 화음 느낌 · 4~5음 탐정</span>
             <span class="lv-max">만점 142점</span>
             <span class="lv-check" aria-hidden="true">✓</span>
           </button>
           <button type="button" class="level-card hard" data-act="pick-level" data-level="HARD" role="radio" aria-checked="false">
             <span class="lv-tag">HARD</span>
-            <span class="lv-desc">낮은 솔~높은 미 13음 단음<br>2~8도 간격 · 8분음표 리듬 · 6음 탐정</span>
+            <span class="lv-desc">낮은 솔~높은 미 13음 단음<br>2~8도 간격·윤곽 · 8분음표 리듬 · 6음 탐정</span>
             <span class="lv-max">만점 154점</span>
             <span class="lv-check" aria-hidden="true">✓</span>
           </button>
@@ -981,7 +1005,7 @@ body.snow-on .snow-layer{display:block}
 
      점수 합산 규칙 (v2 50분 풀코스):
        m1Score = 01 단음 맞히기
-       m2Score = 02 방향·간격
+       m2Score = 02 방향·간격·선율 윤곽
        m3Score = 03 리듬 청음(악보 고르기) + 리듬 탭 따라 치기
        m4Score = 04 화음 탐정 + 05 틀린 음 탐정
        m5Done  = 06 16칸 멜로디 완료 여부 (10점)
@@ -1052,7 +1076,8 @@ body.snow-on .snow-layer{display:block}
      ★ 문제 데이터 (EASY / HARD)
      --------------------------------------------------------------------------
      · m1 : 미스터리 음의 step (0=도 … 7=높은 도, -3=낮은 솔 … 9=높은 미)
-     · m2 : 두 음의 step 쌍. EASY는 방향(up/down/same), HARD는 숫자 간격(2~8도)
+     · m2 : 2음은 step 쌍(EASY 방향 up/down/same, HARD 숫자 간격 2~8도),
+            3~4음 윤곽은 { type:'contour', notes:[step…], options:[윤곽 패턴] } (u↗·d↘·s→)
      · m3 : partA(보기 3장, 각 카드는 정확히 4박, 문항 내 중복 0) + partB(4박 탭 리듬 카드)
      · m4 : 화음 탐정 (notes/a/b 는 MIDI 번호)
      · m5 : 틀린 음 탐정 (notes = 악보 음 step, culprit = 범인 음 번호, wrong = 실제 연주 음 step)
@@ -1073,7 +1098,13 @@ body.snow-on .snow-layer{display:block}
           { v: 'down', label: '내려가는 소리 ↓' },
           { v: 'same', label: '같은 음 →' }
         ],
-        questions: [[0, 4], [5, 1], [3, 3], [-3, 2], [6, -1], [7, 4], [1, 6], [-2, -2]]
+        questions: [
+          [0, 4], [5, 1], [3, 3], [-3, 2],
+          { type: 'contour', notes: [0, 2, 4], options: ['ud', 'dd', 'uu', 'du'] },
+          { type: 'contour', notes: [4, 2, 0], options: ['dd', 'uu', 'du', 'ud'] },
+          { type: 'contour', notes: [0, 4, 1], options: ['du', 'uu', 'dd', 'ud'] },
+          { type: 'contour', notes: [4, 1, 5, 2], options: ['udu', 'dud', 'uud', 'ddu'] }
+        ]
       },
       m3: {
         partA: {
@@ -1162,7 +1193,13 @@ body.snow-on .snow-layer{display:block}
         points: 3,
         mode: 'interval',
         choices: [2, 3, 4, 5, 6, 7, 8],
-        questions: [[2, 3], [2, 4], [0, 3], [1, 5], [0, 5], [0, 6], [0, 7], [-3, 2], [6, 0], [9, 5]]
+        questions: [
+          [2, 3], [2, 4], [0, 3], [1, 5], [0, 5], [0, 7],
+          { type: 'contour', notes: [-3, 2, 0], options: ['du', 'su', 'ud', 'sd'] },
+          { type: 'contour', notes: [0, 4, 1, 7], options: ['dud', 'usd', 'dsu', 'udu'] },
+          { type: 'contour', notes: [2, 9, 9, 7], options: ['usd', 'udu', 'dud', 'dsu'] },
+          { type: 'contour', notes: [1, -3, -3, 0], options: ['udu', 'dud', 'dsu', 'usd'] }
+        ]
       },
       m3: {
         partA: {
@@ -1584,11 +1621,12 @@ body.snow-on .snow-layer{display:block}
     };
   }
 
-  function m2CorrectOf(d2, pair) {
+  function m2CorrectOf(d2, qd) {
+    if (m2IsContour(qd)) return contourOf(qd.notes);
     if (d2.mode === 'direction') {
-      return pair[1] > pair[0] ? 'up' : (pair[1] < pair[0] ? 'down' : 'same');
+      return qd[1] > qd[0] ? 'up' : (qd[1] < qd[0] ? 'down' : 'same');
     }
-    return Math.abs(pair[1] - pair[0]) + 1;
+    return Math.abs(qd[1] - qd[0]) + 1;
   }
 
   function m6HasNote() {
@@ -1886,69 +1924,146 @@ body.snow-on .snow-layer{display:block}
   }
 
   /* ==========================================================================
-     Mission 02 — 올라갈까? 내려갈까? (방향·간격)
+     Mission 02 — 올라갈까? 내려갈까? (방향·간격·3~4음 선율 윤곽)
      ========================================================================== */
   function dirLabel(v) {
     return v === 'up' ? '올라가는 소리 ↑' : (v === 'down' ? '내려가는 소리 ↓' : '같은 음 →');
   }
 
+  /* 3~4음 선율 윤곽(멜로디 모양): u = 올라감 ↗, d = 내려감 ↘, s = 같은 음 → */
+  var CONTOUR_ARROW = { u: '↗', d: '↘', s: '→' };
+  var CONTOUR_DESC = {
+    uu: '계속 올라가요',
+    dd: '계속 내려가요',
+    ud: '올라갔다 내려가요',
+    du: '내려갔다 올라가요',
+    su: '같은 음 다음 올라가요',
+    sd: '같은 음 다음 내려가요',
+    uud: '올라갔다가 내려가요',
+    ddu: '내려갔다가 올라가요',
+    udu: '올라갔다 내려갔다 올라가요',
+    dud: '내려갔다 올라갔다 내려가요',
+    usd: '올라갔다 같은 음 내려가요',
+    dsu: '내려갔다 같은 음 올라가요'
+  };
+  function m2IsContour(q) { return !!(q && q.type === 'contour'); }
+  function contourOf(notes) {
+    var s = '';
+    for (var i = 0; i < notes.length - 1; i++) {
+      s += notes[i + 1] > notes[i] ? 'u' : (notes[i + 1] < notes[i] ? 'd' : 's');
+    }
+    return s;
+  }
+  function contourArrow(pat) {
+    var s = '';
+    for (var i = 0; i < pat.length; i++) s += (CONTOUR_ARROW[pat.charAt(i)] || '');
+    return s;
+  }
+  function contourLabel(pat) {
+    return contourArrow(pat) + ' ' + (CONTOUR_DESC[pat] || '');
+  }
+
   function renderM2() {
     var d = DATA[state.level].m2;
     var q = state.m2.q;
-    var pair = d.questions[q];
+    var qd = d.questions[q];
     var chosen = state.m2.answers[q];
     var graded = chosen !== null;
-    var correct = m2CorrectOf(d, pair);
+    var correct = m2CorrectOf(d, qd);
     var ok = graded && chosen === correct;
     var isLast = (q === d.questions.length - 1);
     var mode = d.mode;
+    var isContour = m2IsContour(qd);
 
     var desc = mode === 'direction'
-      ? '두 소리를 듣고 소리가 올라가는지, 내려가는지, 같은 음인지 맞혀 보세요. 낮은 솔부터 높은 도까지의 소리가 나와요.'
-      : '두 소리를 듣고 두 음이 몇 도 떨어져 있는지 숫자로 맞혀 보세요. 2도·3도·4도·5도·6도·7도·8도 중에서 골라요.';
+      ? '두 소리의 방향(↑·↓·→)을 맞히고, 3~4음 멜로디의 모양(윤곽)도 맞혀 보세요. 낮은 솔부터 높은 도까지의 소리가 나와요.'
+      : '두 소리의 숫자 간격(2~8도)을 맞히고, 3~4음 멜로디의 윤곽(↗↘↗ 등)도 맞혀 보세요. 낮은 솔부터 높은 미까지의 소리가 나와요.';
 
     var optsHtml = '';
-    if (mode === 'direction') {
-      d.choices.forEach(function (c) {
-        var cls = 'opt-btn';
+    var qtitle;
+    var qhint;
+    var listenHtml;
+    if (isContour) {
+      qtitle = (qd.notes.length === 3 ? '세 음' : '네 음') + '은 어떤 모양(윤곽)으로 움직일까요?';
+      qhint = '‘멜로디 듣기’를 누르면 음이 하나씩 들려요. 불이 켜지는 점을 따라가며 소리가 올라가는지 내려가는지 살펴보세요.';
+      qd.options.forEach(function (pat) {
+        var cls = 'opt-btn contour-btn';
         var dis = '';
         if (graded) {
-          if (c.v === correct) cls += ' ok';
-          else if (c.v === chosen) cls += ' bad';
+          if (pat === correct) cls += ' ok';
+          else if (pat === chosen) cls += ' bad';
           else cls += ' dim';
           dis = ' disabled';
         }
-        optsHtml += '<button type="button" class="' + cls + '" data-act="m2-ans" data-v="' + c.v + '"' + dis + '>' + c.label + '</button>';
+        optsHtml += '<button type="button" class="' + cls + '" data-act="m2-ans" data-v="' + pat + '" aria-label="' + esc(contourLabel(pat)) + '"' + dis + '>' +
+          '<span class="ct-arrow" aria-hidden="true">' + contourArrow(pat) + '</span>' +
+          '<span class="ct-desc">' + esc(CONTOUR_DESC[pat] || '') + '</span></button>';
       });
-      optsHtml = '<div class="opt-row cols-3">' + optsHtml + '</div>';
+      optsHtml = '<div class="opt-col">' + optsHtml + '</div>';
+      var dotsHtml = '';
+      for (var di = 0; di < qd.notes.length; di++) dotsHtml += '<span class="ndot">' + (di + 1) + '</span>';
+      listenHtml = '<div class="listen-row single">' +
+          listenBtn('m2-seq', '멜로디 듣기', 'btn-blue') +
+        '</div>' +
+        '<div class="m2-notes" id="m2NoteDots" aria-hidden="true">' + dotsHtml + '</div>';
     } else {
-      d.choices.forEach(function (c) {
-        var cls = 'opt-btn';
-        var dis = '';
-        if (graded) {
-          if (c === correct) cls += ' ok';
-          else if (c === chosen) cls += ' bad';
-          else cls += ' dim';
-          dis = ' disabled';
-        }
-        optsHtml += '<button type="button" class="' + cls + '" data-act="m2-ans" data-v="' + c + '"' + dis + '>' + c + '도</button>';
-      });
-      optsHtml = '<div class="opt-grid cols-4">' + optsHtml + '</div>';
+      qtitle = mode === 'direction' ? '두 소리는 어떻게 변했을까요?' : '두 음은 몇 도 떨어져 있을까요?';
+      qhint = '‘두 음 듣기’는 차례로, ‘동시에 듣기’는 두 음을 함께 들려줘요.';
+      if (mode === 'direction') {
+        d.choices.forEach(function (c) {
+          var cls = 'opt-btn';
+          var dis = '';
+          if (graded) {
+            if (c.v === correct) cls += ' ok';
+            else if (c.v === chosen) cls += ' bad';
+            else cls += ' dim';
+            dis = ' disabled';
+          }
+          optsHtml += '<button type="button" class="' + cls + '" data-act="m2-ans" data-v="' + c.v + '"' + dis + '>' + c.label + '</button>';
+        });
+        optsHtml = '<div class="opt-row cols-3">' + optsHtml + '</div>';
+      } else {
+        d.choices.forEach(function (c) {
+          var cls = 'opt-btn';
+          var dis = '';
+          if (graded) {
+            if (c === correct) cls += ' ok';
+            else if (c === chosen) cls += ' bad';
+            else cls += ' dim';
+            dis = ' disabled';
+          }
+          optsHtml += '<button type="button" class="' + cls + '" data-act="m2-ans" data-v="' + c + '"' + dis + '>' + c + '도</button>';
+        });
+        optsHtml = '<div class="opt-grid cols-4">' + optsHtml + '</div>';
+      }
+      listenHtml = '<div class="listen-row">' +
+          listenBtn('m2-seq', '두 음 듣기', 'btn-blue') +
+          listenBtn('m2-both', '동시에 듣기', 'btn-ghost') +
+        '</div>';
     }
 
     var fb = '';
     if (graded) {
-      var aName = koName(pair[0]);
-      var bName = koName(pair[1]);
-      var ansText;
-      if (mode === 'direction') {
-        if (correct === 'up') ansText = '두 음이 <b>' + aName + ' → ' + bName + '</b>로 올라갔어요.';
-        else if (correct === 'down') ansText = '두 음이 <b>' + aName + ' → ' + bName + '</b>로 내려갔어요.';
-        else ansText = '같은 <b>' + aName + '</b>가 두 번 울렸어요.';
+      var descFb;
+      if (isContour) {
+        var names = qd.notes.map(function (st) { return koName(st); }).join(' → ');
+        var shape = contourLabel(correct);
+        descFb = ok
+          ? ('멜로디는 <b>' + names + '</b>이었어요.<br>모양은 <b>' + shape + '</b>예요.')
+          : ('정답은 <b>' + shape + '</b>였어요.<br>멜로디는 <b>' + names + '</b>이었어요.');
       } else {
-        ansText = '두 음은 <b>' + aName + ' → ' + bName + '</b>, <b>' + correct + '도</b> 간격이에요.';
+        var aName = koName(qd[0]);
+        var bName = koName(qd[1]);
+        var ansText;
+        if (mode === 'direction') {
+          if (correct === 'up') ansText = '두 음이 <b>' + aName + ' → ' + bName + '</b>로 올라갔어요.';
+          else if (correct === 'down') ansText = '두 음이 <b>' + aName + ' → ' + bName + '</b>로 내려갔어요.';
+          else ansText = '같은 <b>' + aName + '</b>가 두 번 울렸어요.';
+        } else {
+          ansText = '두 음은 <b>' + aName + ' → ' + bName + '</b>, <b>' + correct + '도</b> 간격이에요.';
+        }
+        descFb = ok ? ansText : ('정답은 <b>' + (mode === 'direction' ? dirLabel(correct) : (correct + '도')) + '</b>였어요. ' + ansText);
       }
-      var descFb = ok ? ansText : ('정답은 <b>' + (mode === 'direction' ? dirLabel(correct) : (correct + '도')) + '</b>였어요. ' + ansText);
       if (isLast) {
         var sc = calcScores();
         descFb += '<br><b>미션 02를 모두 풀었어요! 이번 미션 점수는 ' + sc.m2 + ' / ' + sc.m2Max + '점이에요.</b>';
@@ -1958,7 +2073,7 @@ body.snow-on .snow-layer{display:block}
         title: ok ? '정답이에요!' : '아쉬워요!',
         desc: descFb,
         pts: ok ? ('+' + d.points + '점') : '',
-        extra: listenBtn('m2-replay', '정답 두 음 다시 듣기', 'btn-gold'),
+        extra: listenBtn('m2-replay', isContour ? '다시 듣기' : '정답 두 음 다시 듣기', 'btn-gold'),
         nextLabel: nextBtnLabel(2, isLast)
       });
     }
@@ -1966,12 +2081,9 @@ body.snow-on .snow-layer{display:block}
     return '<section class="mission">' +
       missionHead(2, desc) +
       '<div class="qcard">' +
-        '<h3 class="qtitle">' + (mode === 'direction' ? '두 소리는 어떻게 변했을까요?' : '두 음은 몇 도 떨어져 있을까요?') + '</h3>' +
-        '<p class="qhint">‘두 음 듣기’는 차례로, ‘동시에 듣기’는 두 음을 함께 들려줘요.</p>' +
-        '<div class="listen-row">' +
-          listenBtn('m2-seq', '두 음 듣기', 'btn-blue') +
-          listenBtn('m2-both', '동시에 듣기', 'btn-ghost') +
-        '</div>' +
+        '<h3 class="qtitle">' + qtitle + '</h3>' +
+        '<p class="qhint">' + qhint + '</p>' +
+        listenHtml +
         optsHtml +
         fb +
       '</div>' +
@@ -2904,16 +3016,36 @@ body.snow-on .snow-layer{display:block}
 
   function playM2(kind, btn) {
     var d = DATA[state.level].m2;
-    var pair = d.questions[state.m2.q];
+    var qd = d.questions[state.m2.q];
     var pb = startTimeline(btn, 0.08);
     if (!pb) return;
+    if (m2IsContour(qd)) {
+      var notes = qd.notes;
+      var n = notes.length;
+      var beat = 0.62;
+      var i;
+      for (i = 0; i < n; i++) playTone(pb, 'piano', notes[i], i * beat, beat * 0.88, 1);
+      var dots = qsa('#m2NoteDots .ndot');
+      var total = n * beat + 0.55;
+      runTimeline(pb, total, function (el) {
+        var idx = (el < 0) ? -1 : Math.floor(el / beat);
+        if (idx >= n) idx = -1;
+        for (var k = 0; k < dots.length; k++) {
+          var on = (k === idx);
+          if (dots[k].classList.contains('on') !== on) dots[k].classList.toggle('on', on);
+        }
+      }, function () {
+        for (var k2 = 0; k2 < dots.length; k2++) dots[k2].classList.remove('on');
+      });
+      return;
+    }
     if (kind === 'both') {
-      playTone(pb, 'piano', pair[0], 0, 1.3, 0.95);
-      playTone(pb, 'piano', pair[1], 0, 1.3, 0.95);
+      playTone(pb, 'piano', qd[0], 0, 1.3, 0.95);
+      playTone(pb, 'piano', qd[1], 0, 1.3, 0.95);
       runTimeline(pb, 1.3 + 0.6, null, null);
     } else {
-      playTone(pb, 'piano', pair[0], 0, 0.62, 1);
-      playTone(pb, 'piano', pair[1], 0.85, 0.85, 1);
+      playTone(pb, 'piano', qd[0], 0, 0.62, 1);
+      playTone(pb, 'piano', qd[1], 0.85, 0.85, 1);
       runTimeline(pb, 0.85 + 0.85 + 0.55, null, null);
     }
   }
@@ -3149,8 +3281,11 @@ body.snow-on .snow-layer{display:block}
     var st = state.m2;
     if (st.answers[st.q] !== null) return;
     var d = DATA[state.level].m2;
+    var qd = d.questions[st.q];
     var raw = el.getAttribute('data-v');
-    var v = (d.mode === 'direction') ? raw : parseInt(raw, 10);
+    var v;
+    if (m2IsContour(qd) || d.mode === 'direction') v = raw;
+    else v = parseInt(raw, 10);
     st.answers[st.q] = v;
     cancelPlayback();
     renderApp();
