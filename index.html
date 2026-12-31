@@ -2108,7 +2108,12 @@ body.snow-on .snow-layer{display:block}
     for (var i = 0; i < card.length; i++) {
       var ev = card[i];
       var b = RHYTHM[ev];
-      var cx = x0 + (beatPos + b / 2) * beatW;
+      var cx = x0 + (beatPos + 0.5) * beatW;
+      if (b > 1) {
+        var bx = x0 + beatPos * beatW + 6;
+        var bw = b * beatW - 12;
+        out += '<rect x="' + fmt1(bx) + '" y="' + (cy - 18) + '" width="' + fmt1(bw) + '" height="36" rx="12" fill="#EEF4F8" stroke="#D2E1EC" stroke-width="1.2"/>';
+      }
       if (ev === 'quarterRest') {
         out += '<g transform="translate(' + fmt1(cx) + ' ' + cy + ')">' +
           '<path transform="translate(-8 -33) scale(0.088)" fill="' + navy + '" stroke="' + navy + '" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M 64 11 C 59 15 58 20 64 28 C 93 64 113 94 113 115 C 113 142 93 171 58 209 C 51 217 48 225 48 232 C 48 241 53 249 62 259 L 138 349 C 118 340 97 336 78 336 C 46 336 22 356 22 389 C 22 419 42 456 88 503 C 96 511 107 506 105 496 C 99 472 95 450 95 432 C 95 402 114 384 142 384 C 162 384 185 393 205 408 C 214 415 225 406 218 396 L 122 276 C 150 245 170 214 170 185 C 170 163 158 140 132 108 L 80 14 C 76 7 69 7 64 11 Z"/>' +
